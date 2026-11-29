@@ -306,7 +306,14 @@ textarea.cp{position:fixed;opacity:0;pointer-events:none;inset:0;width:1px;heigh
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(10,13,19,.96);display:none;align-items:center;justify-content:center;padding:14px;flex-direction:column;gap:10px}
 .lb.on{display:flex}
-.lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff}
+.lb{touch-action:none;-webkit-user-select:none;user-select:none}
+.lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;touch-action:none;cursor:zoom-in;transform-origin:50% 50%;-webkit-user-drag:none}
+.lb.zoomed img{cursor:grab}.lb.zoomed p{opacity:0}
+.lb .zc{direction:ltr;position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline:0;margin:0 auto;width:max-content;display:flex;gap:6px}
+.lb .zc button{min-width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font:700 18px var(--f);cursor:pointer}
+.lb.single .nav{display:none}
+.lb .close,.lb .nav,.lb .zc{z-index:2}
+.phero img,.person img{cursor:zoom-in}
 .lb p{color:#eee;font-size:14px;text-align:center}
 .lb .close{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-start:12px}
 .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:24px;cursor:pointer}
@@ -598,6 +605,7 @@ a.ut:hover{border-color:var(--gold)}
   <button class="btn close" type="button" data-act="close">إغلاق ✕</button>
   <button class="nav prev" type="button" data-act="prev" aria-label="الصورة اللي قبلها">›</button>
   <button class="nav next" type="button" data-act="next" aria-label="الصورة اللي بعدها">‹</button>
+  <div class="zc" role="group" aria-label="التكبير"><button type="button" data-act="zout" aria-label="تصغير">−</button><button type="button" data-act="zreset" aria-label="الحجم الأصلي">100%</button><button type="button" data-act="zin" aria-label="تكبير">+</button></div>
   <img alt=""><p></p>
 </div>
 <div id="pdfHost" aria-hidden="true"></div>
@@ -795,13 +803,46 @@ function renderComm(k, scroll){
 document.querySelectorAll('#ccards .pcard').forEach(x=>x.addEventListener('click',()=>renderComm(x.dataset.c,true)));
 if(COMM.length) renderComm(COMM[0].key,false);
 
-/* ---------- lightbox ---------- */
+/* ---------- lightbox with zoom: pinch, Ctrl +/- (or + / -), Ctrl+wheel / trackpad pinch, double-tap, drag ---------- */
 const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('p');
-let lbList=[], lbI=0;
-function lbShow(){const z=lbList[lbI]; lbImg.src=z.dataset.src; lbImg.alt=z.dataset.cap; lbCap.textContent=z.dataset.cap;}
-document.addEventListener('click',e=>{const z=e.target.closest('.zoom'); if(!z) return; lbList=[...document.querySelectorAll('section.on .zoom')]; lbI=Math.max(0,lbList.indexOf(z)); lbShow(); lb.classList.add('on'); lb.querySelector('.close').focus();});
-lb.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(e.target===lb||b&&b.dataset.act==='close'){lb.classList.remove('on');return;} if(b&&b.dataset.act==='next'){lbI=(lbI+1)%lbList.length;lbShow();} if(b&&b.dataset.act==='prev'){lbI=(lbI-1+lbList.length)%lbList.length;lbShow();}});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return; if(e.key==='Escape')lb.classList.remove('on'); if(e.key==='ArrowLeft'){lbI=(lbI+1)%lbList.length;lbShow();} if(e.key==='ArrowRight'){lbI=(lbI-1+lbList.length)%lbList.length;lbShow();}});
+let lbList=[], lbI=0; const Z={s:1,x:0,y:0}, ZMAX=5;
+function zApply(){ lbImg.style.transform = (Z.s===1&&!Z.x&&!Z.y) ? '' : `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; lb.classList.toggle('zoomed',Z.s>1); }
+function zClamp(){ const mx=Math.max(0,(lbImg.offsetWidth*Z.s-lb.clientWidth)/2), my=Math.max(0,(lbImg.offsetHeight*Z.s-lb.clientHeight)/2); Z.x=Math.min(mx,Math.max(-mx,Z.x)); Z.y=Math.min(my,Math.max(-my,Z.y)); }
+function zReset(){ Z.s=1; Z.x=0; Z.y=0; zApply(); }
+function zoomAt(px,py,ns){ ns=Math.min(ZMAX,Math.max(1,ns)); const r=lbImg.getBoundingClientRect(), c0x=r.left+r.width/2-Z.x, c0y=r.top+r.height/2-Z.y, k=ns/Z.s;
+  Z.x=(px-c0x)-k*(px-c0x-Z.x); Z.y=(py-c0y)-k*(py-c0y-Z.y); Z.s=ns; if(ns===1){Z.x=0;Z.y=0;} zClamp(); zApply(); }
+function zStep(f){ const r=lbImg.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,Z.s*f); }
+function lbShow(){const z=lbList[lbI]; zReset(); lbImg.src=z.dataset.src; lbImg.alt=z.dataset.cap; lbCap.textContent=z.dataset.cap; lb.classList.toggle('single',lbList.length<2);}
+function lbOpen(){ lbShow(); lb.classList.add('on'); lb.querySelector('.close').focus(); }
+document.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom');
+  if(z){ lbList=[...document.querySelectorAll('section.on .zoom')]; lbI=Math.max(0,lbList.indexOf(z)); lbOpen(); return; }
+  const im=e.target.closest('.phero img,.person img');   /* project hero + management photos open in the viewer too */
+  if(im){ lbList=[{dataset:{src:im.getAttribute('src'),cap:im.alt||''}}]; lbI=0; lbOpen(); }
+});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(e.target===lb||b&&b.dataset.act==='close'){lb.classList.remove('on');return;}
+  if(!b) return; const a=b.dataset.act;
+  if(a==='next'){lbI=(lbI+1)%lbList.length;lbShow();} else if(a==='prev'){lbI=(lbI-1+lbList.length)%lbList.length;lbShow();}
+  else if(a==='zin') zStep(1.4); else if(a==='zout') zStep(1/1.4); else if(a==='zreset') zReset(); });
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')lb.classList.remove('on');
+  if(e.key==='ArrowLeft'&&Z.s===1){lbI=(lbI+1)%lbList.length;lbShow();} if(e.key==='ArrowRight'&&Z.s===1){lbI=(lbI-1+lbList.length)%lbList.length;lbShow();}
+  /* Ctrl +/- and Ctrl 0 zoom the picture instead of the whole page while the viewer is open */
+  const out=e.key==='-'||e.key==='_'||e.code==='NumpadSubtract', inn=e.key==='+'||e.key==='='||e.code==='NumpadAdd';
+  if(out||inn){ e.preventDefault(); zStep(out?1/1.4:1.4); } else if(e.key==='0'){ e.preventDefault(); zReset(); } });
+lb.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.clientX,e.clientY,Z.s*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.004)); },{passive:false});
+(function(){ const ptr=new Map(); let pinch=null, moved=false, sx=0, sy=0, tapAt=0, wasPinch=false;
+  lbImg.addEventListener('pointerdown',e=>{ try{lbImg.setPointerCapture(e.pointerId);}catch(_){} ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===1){ sx=e.clientX; sy=e.clientY; moved=false; wasPinch=false; }
+    if(ptr.size===2){ const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:Z.s}; wasPinch=true; } });
+  lbImg.addEventListener('pointermove',e=>{ const p=ptr.get(e.pointerId); if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+    if(Math.hypot(e.clientX-sx,e.clientY-sy)>8) moved=true;
+    if(ptr.size===2&&pinch){ const [a,b]=[...ptr.values()]; zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d); }
+    else if(ptr.size===1&&Z.s>1){ Z.x+=dx; Z.y+=dy; zClamp(); zApply(); } });
+  const up=e=>{ if(!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if(ptr.size<2) pinch=null;
+    if(ptr.size===0&&!moved&&!wasPinch&&e.type==='pointerup'){ const t=Date.now(); if(t-tapAt<320){ tapAt=0; if(Z.s>1) zReset(); else zoomAt(e.clientX,e.clientY,2.5); } else tapAt=t; } };
+  lbImg.addEventListener('pointerup',up); lbImg.addEventListener('pointercancel',up);
+})();
 
 /* ---------- Calculator (Al Ashraaf Agent Data) ---------- */
 const CALC = D.calc;

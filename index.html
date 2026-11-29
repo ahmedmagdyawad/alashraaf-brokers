@@ -359,6 +359,11 @@ footer .credit span:first-child{direction:ltr;unicode-bidi:isolate}
 }
 @media print{.rv{opacity:1!important;transform:none!important}}
 
+/* ---------- glass wordmark over the hero (50% white glass, baked in the image) ---------- */
+.hero .wm{position:absolute;z-index:1;top:34%;inset-inline:0;margin:0 auto;transform:translateY(-50%);width:clamp(240px,42vw,560px);height:auto;pointer-events:none;user-select:none}
+@keyframes wmin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.hero .wm{animation:wmin 1.4s .35s ease backwards}}
+
 /* ---------- PDF offer (rendered off-screen, A4 at 794px) ---------- */
 #pdfHost{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
 .pdf{width:794px;background:#fff;color:#1c2431;font-family:var(--f);font-size:13px;line-height:1.6}
@@ -456,6 +461,7 @@ a.ut:hover{border-color:var(--gold)}
       <img src="img/serenity-hero.jpg" alt="">
       <img src="img/noa-lake.jpg" alt="">
     </div>
+    <img class="wm" src="img/wordmark-glass.webp" width="789" height="180" alt="al ashraaf" decoding="async">
     <div class="wrap">
       <div class="kicker"><span class="en">Alashraaf Developments</span> · من 1980</div>
       <h1>مطوّر عقاري مصري من 1980، بتديره تلات أجيال من عيلة واحدة</h1>

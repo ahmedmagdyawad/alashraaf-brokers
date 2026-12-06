@@ -192,6 +192,10 @@ a.plink::after{content:"↗";font-size:.8em;color:var(--gold);margin-inline-star
 .pcard .t i{font-style:normal;font-size:12px;color:var(--gold-2)}
 .pcard[aria-pressed="true"]{border-color:var(--gold)}
 .ccard{aspect-ratio:16/10}
+.citygrp{display:grid;gap:10px}
+.citygrp+.citygrp{margin-top:22px}
+.cityh{margin:0;font-size:17px;color:var(--gold-2);display:flex;gap:10px;align-items:baseline}
+.cityh small{color:var(--muted);font-size:13px;font-weight:400}
 
 .proj{display:grid;gap:26px;margin-top:22px}
 @media (min-width:960px){.proj{gap:40px;margin-top:36px}}
@@ -409,6 +413,21 @@ footer .credit span:first-child{direction:ltr;unicode-bidi:isolate}
 .pdf .facts2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
 .pdf .facts2 div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e2dccf;padding:4px 0}
 .pdf .facts2 span{color:#5a6577}
+.pdf .cover{height:560px;position:relative}
+.pdf .cover img{width:100%;height:100%;object-fit:cover}
+.pdf .cover div{position:absolute;inset:auto 0 0 0;padding:26px 36px;background:linear-gradient(to top,rgba(28,36,49,.95),rgba(28,36,49,0));color:#fff}
+.pdf .cover b{font-size:38px;display:block;line-height:1.25}
+.pdf .cover span{font-size:15px;color:#e8d9b5}
+.pdf .usps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.pdf .usps li{padding-inline-start:16px;position:relative}
+.pdf .usps li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:7px;height:7px;border-radius:50%;background:#c5a157}
+.pdf .pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pdf .pchips span{border:1px solid #e2dccf;border-radius:99px;padding:2px 10px;font-size:11.5px;background:#faf8f3}
+.pdf .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdf .gal img{width:100%;height:190px;object-fit:cover;border-radius:8px}
+.pdf .bigimg{border:1px solid #e2dccf;border-radius:10px;display:grid;place-items:center;padding:8px;height:760px}
+.pdf .bigimg img{max-width:100%;max-height:740px;object-fit:contain}
+.pdf p.tx{margin:0;color:#3b4659}
 
 /* broker password gate */
 .gate{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-items:center;padding:24px}
@@ -567,7 +586,7 @@ a.ut:hover{border-color:var(--gold)}
 <section data-sec="projects">
   <div class="wrap pad">
     <div class="head" style="margin-bottom:16px"><div class="kicker">المشاريع السكنية</div><h2>اختار المشروع</h2></div>
-    <div class="picker" id="pcards" role="group" aria-label="اختيار المشروع"></div>
+    <div id="pcards" role="group" aria-label="اختيار المشروع"></div>
     <div id="projBox"></div>
   </div>
 </section>
@@ -575,8 +594,8 @@ a.ut:hover{border-color:var(--gold)}
 <!-- ========== COMMERCIAL ========== -->
 <section data-sec="commercial">
   <div class="wrap pad">
-    <div class="head" style="margin-bottom:16px"><div class="kicker">المشاريع التجارية في العبور</div><h2>اختار المشروع</h2></div>
-    <div class="picker" id="ccards" role="group" aria-label="اختيار المشروع التجاري"></div>
+    <div class="head" style="margin-bottom:16px"><div class="kicker">المشاريع التجارية في العبور والعبور الجديدة</div><h2>اختار المشروع</h2></div>
+    <div id="ccards" role="group" aria-label="اختيار المشروع التجاري"></div>
     <div id="commBox"></div>
   </div>
 </section>
@@ -678,12 +697,20 @@ function mapBlock(name, p){
     </div></div>`;
 }
 
+/* ---------- City groups: العبور first, then العبور الجديدة (city set in build.py) ---------- */
+const CITY_ORDER = ['العبور','العبور الجديدة'];
+function byCity(items, cityOf, card){
+  const g = {}; items.forEach(x=>{ const c=cityOf(x)||'العبور'; (g[c]=g[c]||[]).push(x); });
+  return [...CITY_ORDER.filter(c=>g[c]), ...Object.keys(g).filter(c=>!CITY_ORDER.includes(c))].map(c=>
+    `<div class="citygrp"><h3 class="cityh">${esc(c)} <small>${g[c].length} ${g[c].length>2&&g[c].length<11?'مشاريع':'مشروع'}</small></h3><div class="picker">${g[c].map(card).join('')}</div></div>`).join('');
+}
+
 /* ---------- Residential ---------- */
 const PROJ = D.residential.filter(p => D.media[p.project]);
 const byKey = {}; PROJ.forEach(p => byKey[D.media[p.project].key] = p);
 const resUnits = p => { const c=D.calc.find(x=>x.key===p.project); return c?c.types.reduce((a,t)=>a+t.units.length,0):0; };
-document.getElementById('pcards').innerHTML = PROJ.map(p => { const m = D.media[p.project], n=resUnits(p);
-  return `<button class="pcard" type="button" data-p="${m.key}" aria-pressed="false"><img src="img/${m.card}.jpg" alt=""><span class="t"><b>${esc(p.project_name_ar)}</b><span>${esc(m.tag)}</span>${SALES&&n?`<i>${n} وحدة متاحة</i>`:''}</span></button>`; }).join('');
+document.getElementById('pcards').innerHTML = byCity(PROJ, p=>p.city, p => { const m = D.media[p.project], n=resUnits(p);
+  return `<button class="pcard" type="button" data-p="${m.key}" aria-pressed="false"><img src="img/${m.card}.jpg" alt=""><span class="t"><b>${esc(p.project_name_ar)}</b><span>${esc(m.tag)}</span>${SALES&&n?`<i>${n} وحدة متاحة</i>`:''}</span></button>`; });
 
 function renderProject(k, scroll){
   const p = byKey[k], m = D.media[p.project];
@@ -698,6 +725,7 @@ function renderProject(k, scroll){
     <div class="actions">
       <a class="btn" href="#plans" data-calc="${esc(p.project)}">احسب قسطك</a>
       <button class="btn ghost" type="button" data-fs="${esc(k)}">${ICON.copy} Factsheet للواتس</button>
+      <button class="btn ghost" type="button" data-ppdf="${esc(k)}">${ICON.pdf} PDF المشروع</button>
       <span class="msg" data-fsmsg></span>
     </div>
     ${mapBlock(p.project, p)}
@@ -754,8 +782,8 @@ const COMM_BY = {}; D.commercial.forEach(p=>COMM_BY[p.project]=p);
 const COMM = D.calc.filter(c=>c.seg==='تجاري'&&c.types.length);
 const cRange = c => { const all=c.types.flatMap(t=>t.units); return {n:all.length, from:Math.min(...all.map(u=>u.total))}; };
 const commHero = k => (D.comm_hero||{})[k] || 'ashraaf-logo.jpg';
-document.getElementById('ccards').innerHTML = COMM.map(c=>{ const p=COMM_BY[c.key]||{}, r=cRange(c);
-  return `<button class="pcard ccard" type="button" data-c="${esc(c.key)}" aria-pressed="false"><img src="img/${commHero(c.key)}" alt="" loading="lazy"><span class="t"><b>${esc(c.name)}</b><span>${esc(p.city||'')} · يبدأ من <span class="num">${fmt(r.from)}</span> ج</span>${SALES?`<i>${r.n} وحدة متاحة</i>`:''}</span></button>`; }).join('');
+document.getElementById('ccards').innerHTML = byCity(COMM, c=>(COMM_BY[c.key]||{}).city, c=>{ const p=COMM_BY[c.key]||{}, r=cRange(c);
+  return `<button class="pcard ccard" type="button" data-c="${esc(c.key)}" aria-pressed="false"><img src="img/${commHero(c.key)}" alt="" loading="lazy"><span class="t"><b>${esc(c.name)}</b><span>${esc(p.city||'')} · يبدأ من <span class="num">${fmt(r.from)}</span> ج</span>${SALES?`<i>${r.n} وحدة متاحة</i>`:''}</span></button>`; });
 function renderComm(k, scroll){
   const c = COMM.find(x=>x.key===k), p = COMM_BY[k]||{project:k,project_name_ar:c.name};
   const area = p.land_area_feddan ? `${p.land_area_feddan} فدان${p.land_area_m2?` · ${p.land_area_m2} م²`:''}` : (p.land_area_m2?`${p.land_area_m2} م²`:'');
@@ -769,6 +797,7 @@ function renderComm(k, scroll){
     <div class="actions">
       <a class="btn" href="#plans" data-calc="${esc(k)}">احسب قسطك</a>
       <button class="btn ghost" type="button" data-fs="${esc(k)}">${ICON.copy} Factsheet للواتس</button>
+      <button class="btn ghost" type="button" data-ppdf="${esc(k)}">${ICON.pdf} PDF المشروع</button>
       <span class="msg" data-fsmsg></span>
     </div>
     ${mapBlock(k, p)}
@@ -1004,6 +1033,64 @@ async function makePdf(){
   host.innerHTML=''; btn.disabled=false; btn.innerHTML=old; setTimeout(()=>{msg.textContent='';},4000);
 }
 function saveBlob(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
+
+/* ---------- Project PDF: images + project info only, no prices (same in both editions) ---------- */
+function projectPdfHtml(k){
+  const res = !!byKey[k], p = byKey[k] || COMM_BY[k] || {project:k};
+  const m = res ? D.media[p.project] : null;
+  const name = p.project_name_ar || (COMM.find(x=>x.key===k)||{}).name || k;
+  const hero = res ? `img/${m.hero}.jpg` : `img/${commHero(k)}`;
+  const gal = (res ? m.gallery.filter(x=>x!==m.hero).map(x=>`img/${x}.jpg`) : ((D.comm_gallery||{})[k]||[]).map(x=>`img/${x}.jpg`)).slice(0,4);
+  const mp = res && m.masterplans.length ? `img/${m.masterplans[0][0]}.jpg` : '';
+  const loc = res && m.location ? `img/${m.location}.jpg` : '';
+  const usps = [p.usp_1,p.usp_2,p.usp_3,p.usp_4].filter(Boolean);
+  const amen = split(p.amenities).slice(0,24), smart = split(p.security_smart).slice(0,12);
+  const area = p.land_area_feddan ? `${p.land_area_feddan} فدان` : (p.land_area_m2 ? `${p.land_area_m2} م²` : '');
+  const rows = [['المدينة',[p.city,p.district].filter(Boolean).join(' · ')],['نوع المشروع',p.project_type],['مساحة الأرض',area],
+    ['نسبة البناء',p.built_up_pct?`${p.built_up_pct} مباني · ${p.green_open_pct} مساحات خضراء`:''],['عدد المباني',p.buildings_count],['الأدوار',p.floors],
+    [res?'أنواع الوحدات':'الأنشطة',p.unit_types],['التشطيب',p.finishing],['الجراج',p.parking_type],['الاستلام',p.delivery],
+    ['حالة التنفيذ',p.construction_status],['الاستشاري',p.consultant],['الشركاء',p.partners]].filter(r=>r[1]&&String(r[1]).trim());
+  const top = `<div class="top"><img src="img/ashraaf-logo-header.png" alt=""><div class="t"><b>${esc(name)}</b><span>بروفايل المشروع · <span class="num">${dmy(new Date())}</span></span></div></div>`;
+  const pages = [];
+  pages.push(`${top}<div class="cover"><img src="${hero}" alt=""><div><b>${esc(name)}</b><span>${esc([p.project_type,[p.city,p.district].filter(Boolean).join(' · ')].filter(Boolean).join(' · '))}</span></div></div>
+    <div class="body">${usps.length?`<div><h4>ليه ${esc(name)}</h4><ul class="usps">${usps.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div>`:''}
+    <div><h4>بيانات المشروع</h4><div class="facts2">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div></div></div>`);
+  const locTxt = [['الموقع',p.location_description],['الطرق والمحاور',p.main_roads],['قريب من',p.nearby_landmarks],['المسافات',p.travel_times]].filter(r=>r[1]);
+  pages.push(`${top}<div class="body">
+    ${locTxt.length?`<div><h4>الموقع</h4>${locTxt.map(([a,b])=>`<p class="tx"><b>${a}:</b> ${esc(b)}</p>`).join('')}</div>`:''}
+    ${amen.length?`<div><h4>الخدمات</h4><div class="pchips">${amen.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>`:''}
+    ${smart.length?`<div><h4>الأمن والأنظمة الذكية</h4><div class="pchips">${smart.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>`:''}
+    ${gal.length?`<div><h4>صور المشروع</h4><div class="gal">${gal.map(s=>`<img src="${s}" alt="">`).join('')}</div></div>`:''}</div>`);
+  if(mp) pages.push(`${top}<div class="body"><div><h4>الماستر بلان</h4><div class="bigimg"><img src="${mp}" alt=""></div></div></div>`);
+  if(loc) pages.push(`${top}<div class="body"><div><h4>الموقع على الخريطة</h4><div class="bigimg"><img src="${loc}" alt=""></div></div></div>`);
+  const foot = n => `<div class="foot"><span><b>الأشراف للتطوير العقاري</b> · Al Ashraaf Developments</span><span>الأسعار وأنظمة السداد مع إدارة المبيعات · <span class="num">${n}/${pages.length}</span></span></div>`;
+  return {name, html:`<div class="pdf">${pages.map((pg,i)=>`<div class="pg">${pg}${foot(i+1)}</div>`).join('')}</div>`};
+}
+async function pagesToPdf(host, name, msg){
+  await document.fonts.ready;
+  await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+  const doc=new window.jspdf.jsPDF({unit:'px',format:[794,1122],orientation:'portrait',hotfixes:['px_scaling'],compress:true});
+  const pages=[...host.querySelectorAll('.pg')];
+  for(let i=0;i<pages.length;i++){
+    const img=await htmlToImage.toJpeg(pages[i],{quality:.85,pixelRatio:2,width:794,height:1122,backgroundColor:'#ffffff',cacheBust:false});
+    if(i) doc.addPage([794,1122],'portrait');
+    doc.addImage(img,'JPEG',0,0,794,1122);
+  }
+  const blob=doc.output('blob'), file=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare && navigator.canShare({files:[file]}) && matchMedia('(pointer:coarse)').matches){
+    try{ await navigator.share({files:[file],title:name}); msg.textContent='جاهز ✓'; }catch(e){ if(e.name!=='AbortError') saveBlob(blob,name); }
+  } else { saveBlob(blob,name); msg.textContent='اتحمل ✓'; }
+}
+document.addEventListener('click', async e=>{
+  const btn=e.target.closest('[data-ppdf]'); if(!btn) return;
+  const msg=btn.parentElement.querySelector('[data-fsmsg]');
+  if(!window.htmlToImage||!window.jspdf){ msg.textContent='لحظة، أداة الـ PDF لسه بتحمل…'; return; }
+  btn.disabled=true; const old=btn.innerHTML; btn.innerHTML='بيتجهز…';
+  const host=document.getElementById('pdfHost'), {name,html}=projectPdfHtml(btn.dataset.ppdf); host.innerHTML=html;
+  try{ await pagesToPdf(host, `Al-Ashraaf-${btn.dataset.ppdf.replace(/[^\w-]+/g,'-')}.pdf`, msg); }
+  catch(err){ console.error(err); msg.textContent='حصلت مشكلة في عمل الـ PDF، جرّب تاني'; }
+  host.innerHTML=''; btn.disabled=false; btn.innerHTML=old; setTimeout(()=>{msg.textContent='';},4000);
+});
 
 /* jump from a project to the calculator with that project selected */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-calc]'); if(!a) return; const i=CALC.findIndex(x=>x.key===a.dataset.calc); if(i>=0){cProj.value=String(i); onProj(); if(a.dataset.type!==undefined){cType.value=a.dataset.type; onType();}}});

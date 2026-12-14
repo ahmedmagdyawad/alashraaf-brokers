@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2431">
+<title>Al Ashraaf</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cairo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+/* Al Ashraaf brand from the Broker Orientation deck: deep navy, warm gold, cream. Mobile first. */
+:root{
+  --navy:#1c2431; --navy-2:#243040; --navy-3:#2c3a4e; --line:#36445c;
+  --gold:#c5a157; --gold-2:#dcc08a; --gold-soft:rgba(197,161,87,.14);
+  --cream:#f3efe8; --cream-2:#e9e2d6; --ink:#f3efe8; --muted:#a9b2c1; --ink-dark:#1c2431;
+  --ok:#8fd1a6; --warn:#eba27e;
+  --f:"Cairo","Space Grotesk",Tahoma,sans-serif;
+  --fn:"Space Grotesk","Cairo",sans-serif;
+  --r:14px; --nav-h:64px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--navy);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+@media (min-width:960px){body{font-size:17px;padding-bottom:0}}
+h1,h2,h3{font-family:var(--f);font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,6.4vw,54px);font-weight:800}
+h2{font-size:clamp(22px,4.6vw,36px)}
+h3{font-size:clamp(17px,2.4vw,20px)}
+p{margin:0}
+a{color:var(--gold)}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+@media (min-width:960px){.wrap{padding:0 32px}}
+.num{font-family:var(--fn);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.kicker{font-size:13px;font-weight:600;color:var(--gold)}
+.en{font-family:var(--fn);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.lede{color:var(--muted);max-width:62ch}
+.pad{padding-block:36px 44px}
+@media (min-width:960px){.pad{padding-block:64px 80px}}
+.sec{display:grid;gap:18px}
+.sec+.sec{margin-top:44px}
+@media (min-width:960px){.sec+.sec{margin-top:72px}}
+.head{display:grid;gap:6px}
+.head h2{position:relative;padding-bottom:12px}
+.head h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:56px;height:3px;background:var(--gold);border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--gold);background:var(--gold);color:var(--ink-dark);text-decoration:none;font:700 15px var(--f);cursor:pointer;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+@media (min-width:960px){.card{padding:24px}}
+.goldtop{border-top:3px solid var(--gold)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:rgba(28,36,49,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.bar .mark img{height:34px;width:auto}
+.tabs{display:none;gap:4px;flex:1}
+.tab{padding:8px 16px;border-radius:10px;color:var(--muted);text-decoration:none;font:600 15px var(--f)}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="true"]{color:var(--ink-dark);background:var(--gold)}
+.bar .sp{flex:1}
+.fs{display:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 12px;font:600 13px var(--f);cursor:pointer}
+.edtag{font:600 11px var(--f);color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:1px 10px}
+@media (min-width:960px){.tabs{display:flex}.bar .sp{display:none}.fs{display:inline-block}.bar .wrap{height:68px}.bar .mark img{height:38px}}
+
+/* ---------- bottom nav (mobile) ---------- */
+.bnav{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(28,36,49,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{display:grid;justify-items:center;align-content:center;gap:2px;height:var(--nav-h);color:var(--muted);text-decoration:none;font:600 12px var(--f)}
+.bnav svg{width:22px;height:22px}
+.bnav a[aria-current="true"]{color:var(--gold)}
+@media (min-width:960px){.bnav{display:none}}
+
+main section{display:none}
+main section.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){main section.on{animation:none}}
+
+/* ---------- home ---------- */
+.hero{position:relative;min-height:min(86svh,720px);display:grid;align-items:end;overflow:hidden;background:#000}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.hero .slides img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--navy) 4%,rgba(28,36,49,.86) 38%,rgba(28,36,49,.25) 75%,rgba(28,36,49,.45))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:28px;display:grid;gap:14px;width:100%}
+.hero h1{font-size:clamp(25px,5.3vw,45px)}
+.hero .tag{color:#dfe4ec;max-width:46ch;font-size:clamp(15px,2vw,19px)}
+.hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.hero .cta .btn:first-child{grid-column:1/-1}
+@media (min-width:640px){.hero .cta{display:flex;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.hero .slides img{transition:none}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-6px;position:relative;z-index:2}
+.stat{background:var(--navy-2);padding:16px}
+.stat b{display:block;font:700 clamp(26px,6vw,42px)/1.15 var(--fn);color:var(--gold)}
+.stat b small{font-size:.5em;color:var(--gold-2)}
+.stat span{color:var(--muted);font-size:14px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:22px 24px}}
+.isoline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.isoline span{font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.about p{font-size:clamp(17px,2.3vw,21px);line-height:1.9;max-width:60ch}
+.about em{font-style:normal;color:var(--gold)}
+
+.track{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.trow .per{font:600 14px var(--fn);color:var(--muted)}
+.trow .cnt{grid-row:span 2;font:700 28px/1 var(--fn);color:var(--gold);min-width:72px;text-align:center;direction:ltr}
+.trow .ar{font-size:14px;color:var(--ink)}
+@media (min-width:760px){.track{grid-template-columns:1fr 1fr}}
+.note{color:var(--muted);font-size:14px;border-inline-start:3px solid var(--gold);padding:4px 12px}
+
+.mgmt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:860px){.mgmt{grid-template-columns:repeat(4,1fr);gap:18px}}
+.person{background:var(--navy-2);border-top:3px solid var(--gold);border-radius:0 0 var(--r) var(--r);overflow:hidden;display:flex;flex-direction:column}
+.person img{aspect-ratio:6/7;object-fit:cover;width:100%;filter:grayscale(1)}
+.person div{padding:12px 14px 16px;display:grid;gap:4px}
+.person b{font-size:16px;line-height:1.4}
+.person .role{color:var(--gold);font-size:13px;line-height:1.5}
+.person p,.cmp{display:grid;gap:8px}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--navy-2);border-radius:var(--r);overflow:hidden;font-size:13px;line-height:1.6}
+.cr .cl{grid-column:1/-1;background:#0f1a2c;color:var(--gold);font-weight:700;padding:8px 12px}
+.cr .cc{background:var(--navy-2);padding:10px 12px;color:var(--ink)}
+.cr .cc.n{border-inline-start:2px solid var(--gold)}
+
+.cr.ch .cc{background:var(--gold);color:#0b1626;font-weight:700;text-align:center}
+.cr.ch .cl{display:none}
+@media (min-width:760px){.cr{grid-template-columns:200px 1fr 1fr;font-size:14px}.cr .cl{grid-column:auto}.cr.ch .cl{display:block;background:var(--gold);color:#0b1626}}
+.person .roles{color:var(--muted);font-size:13px;line-height:1.6}
+.person .roles{margin:0;padding-inline-start:16px;display:grid;gap:3px}
+
+.groups{display:grid;gap:12px}
+@media (min-width:760px){.groups{grid-template-columns:repeat(3,1fr)}}
+.groups.four{grid-template-columns:1fr 1fr}
+@media (min-width:760px){.groups.four{grid-template-columns:repeat(4,1fr)}}
+.grp{background:var(--navy-2);border-top:3px solid var(--gold);border-radius:0 0 var(--r) var(--r);padding:16px}
+.grp h3{font-size:15px;margin-bottom:10px}
+.grp ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.grp li{font:500 14px var(--fn);color:var(--ink);display:flex;align-items:center;gap:8px}
+.grp li::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);flex:none}
+a.plink{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1.5px}
+a.plink:hover{color:var(--gold-2)}
+a.plink::after{content:"↗";font-size:.8em;color:var(--gold);margin-inline-start:3px;display:inline-block}
+
+.ai{background:var(--navy-2);border-radius:20px;padding:24px 18px;display:grid;gap:18px}
+@media (min-width:960px){.ai{padding:44px}}
+.ai h2{font-size:clamp(24px,5vw,40px)}
+.aicards{display:grid;gap:12px}
+@media (min-width:760px){.aicards{grid-template-columns:1fr 1fr}}
+.aic{background:var(--cream);color:var(--ink-dark);border-top:3px solid var(--gold);border-radius:0 0 12px 12px;padding:18px}
+.aic h3{margin-bottom:6px}
+.aic p{color:#3b4659;font-size:15px}
+.tiles{display:grid;gap:12px}
+@media (min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;display:block;min-height:150px;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;border:1px solid var(--line)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,36,49,.95),rgba(28,36,49,.2))}
+.tile span{position:absolute;inset:auto 16px 14px 16px;z-index:1;display:grid}
+.tile b{font-size:20px}
+.tile small{color:var(--gold-2);font-size:13px}
+
+/* ---------- project picker ---------- */
+.picker{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.picker::-webkit-scrollbar{display:none}
+@media (min-width:640px){.picker{grid-auto-columns:42%}}
+@media (min-width:960px){.picker{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;margin:0;padding:0}}
+.pcard{scroll-snap-align:start;position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:2px solid transparent;background:#000;cursor:pointer;padding:0;text-align:start;color:#fff}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.pcard:hover img{transform:scale(1.04)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,26,36,.95),rgba(20,26,36,0) 65%)}
+.pcard .t{position:absolute;inset:auto 0 0 0;z-index:1;padding:12px 14px;display:grid;gap:0}
+.pcard .t b{font-size:19px;line-height:1.35}
+.pcard .t span{font-size:12px;color:#d7dde7}
+.pcard .t i{font-style:normal;font-size:12px;color:var(--gold-2)}
+.pcard[aria-pressed="true"]{border-color:var(--gold)}
+.pcard .t .csub{font-size:14px;font-weight:600;color:#fff;opacity:.92;line-height:1.5}
+.pcard .soon{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:var(--gold);color:#141a24;font-weight:700;font-size:12px;line-height:1.6;padding:2px 12px;border-radius:20px}
+.soonnote.eoi{font-size:19px;font-weight:700;color:var(--gold);text-align:center;padding:18px 16px}
+.soonnote{margin:12px 0;padding:12px 14px;border-radius:var(--r);border:1px solid var(--gold);color:var(--gold-2);background:rgba(255,255,255,.03)}
+.ccard{aspect-ratio:16/10}
+.citygrp{display:grid;gap:10px}
+.citygrp+.citygrp{margin-top:22px}
+.cityh{margin:0;font-size:17px;color:var(--gold-2);display:flex;gap:10px;align-items:baseline}
+.cityh small{color:var(--muted);font-size:13px;font-weight:400}
+
+.proj{display:grid;gap:26px;margin-top:22px}
+@media (min-width:960px){.proj{gap:40px;margin-top:36px}}
+.phero{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/3}
+@media (min-width:760px){.phero{aspect-ratio:21/9}}
+.phero img{width:100%;height:100%;object-fit:cover}
+.phero .cap{position:absolute;inset:auto 0 0 0;padding:48px 18px 18px;background:linear-gradient(to top,rgba(20,26,36,.97) 0%,rgba(20,26,36,.8) 55%,rgba(20,26,36,0));display:grid;gap:4px}
+@media (min-width:960px){.phero .cap{padding:32px}}
+.phero h2{font-size:clamp(26px,5vw,46px)}
+.phero p{color:#dfe4ec;font-size:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:640px){.actions{display:flex;flex-wrap:wrap}}
+.actions .msg{grid-column:1/-1;font-size:13px;color:var(--ok);min-height:1em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media (min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--navy-2);padding:12px 14px}
+.fact small{display:block;color:var(--muted);font-size:12px}
+.fact strong{font-weight:600;font-size:15px;line-height:1.5}
+.fact.wide{grid-column:1/-1}
+.h3row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.h3row .kicker{white-space:nowrap}
+.usp{display:grid;gap:10px;counter-reset:u;padding:0;margin:0;list-style:none}
+@media (min-width:760px){.usp{grid-template-columns:repeat(2,1fr)}}
+.usp li{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:u;display:flex;gap:12px;font-size:15px}
+.usp li::before{content:"0" counter(u);font:700 22px/1.3 var(--fn);color:var(--gold)}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+@media (min-width:760px){.gallery{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}}
+.shot{margin:0;scroll-snap-align:start}
+.shot .zoom{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--navy-2);cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.shot.wide img,.shot.plan img{aspect-ratio:auto;max-height:520px;object-fit:contain}
+.shot.plan .zoom{background:#fff}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.mp{display:grid;gap:14px}
+@media (min-width:760px){.mp{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+.mp .shot img{aspect-ratio:auto;max-height:600px;object-fit:contain;background:var(--cream)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.videos{display:grid;gap:12px}
+@media (min-width:760px){.videos{grid-template-columns:repeat(2,1fr)}}
+.vcard{display:block;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;text-decoration:none;color:#fff}
+.vcard img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.vcard .play{position:absolute;inset:0;display:grid;place-items:center}
+.vcard .play i{width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;font-size:22px;color:var(--ink-dark);padding-inline-start:4px}
+.vcard .vt{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);font-weight:600}
+.vcard .vt small{display:block;color:#cfd5df;font-weight:400;font-size:12px}
+video.vplayer{width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}
+.loc{display:grid;gap:14px}
+@media (min-width:860px){.loc{grid-template-columns:1.3fr 1fr;align-items:start}}
+.meta dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 12px}
+.meta dt{color:var(--muted);font-size:14px}
+.meta dd{margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--navy-2);font-size:14px}
+.twocol{display:grid;gap:12px}
+@media (min-width:760px){.twocol{grid-template-columns:1fr 1fr}}
+ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.clean li{padding-inline-start:18px;position:relative;font-size:15px}
+ul.clean li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* unit types (cards, not tables: readable on a phone) */
+.utypes{display:grid;gap:10px}
+@media (min-width:760px){.utypes{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.utypes{grid-template-columns:repeat(3,1fr)}}
+.ut{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ut b{font-size:16px}
+.ut .ar{color:var(--muted);font-size:13px}
+.ut .from{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.ut .from small{color:var(--muted);font-size:13px}
+.ut .from .num{font-weight:700;font-size:18px;color:var(--gold)}
+.ut .btn{grid-column:1/-1;min-height:40px;font-size:14px}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--gold-soft);color:var(--gold-2)}
+.pill.low{background:rgba(235,162,126,.15);color:var(--warn)}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;gap:18px}
+.steps{display:grid;gap:12px}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step .field{flex:1;min-width:0}
+.sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink-dark);display:grid;place-items:center;font:700 14px var(--fn);margin-top:30px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--muted)}
+select{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font:600 16px var(--f)}
+select option,select optgroup{background:var(--navy-2);color:var(--ink)}
+.offer{display:grid;gap:18px}
+.ohead{display:grid;gap:16px}
+@media (min-width:960px){.ohead{grid-template-columns:1fr 1.1fr;align-items:start}}
+.ospec{display:grid;gap:12px}
+.ospec .code{font:700 clamp(24px,5vw,32px) var(--fn);color:var(--gold);direction:ltr;text-align:end}
+.ospec dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px}
+.ospec dt{color:var(--muted)}
+.ospec dd{margin:0;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;border:1px solid var(--gold);background:var(--gold-soft)}
+.total b{font:700 clamp(24px,5.4vw,32px) var(--fn);color:var(--gold)}
+.oacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oacts .msg{grid-column:1/-1;font-size:13px;color:var(--ok);min-height:1em}
+.noplan{display:grid;place-items:center;min-height:160px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;padding:18px;font-size:14px}
+.plans{display:grid;gap:10px}
+@media (min-width:640px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.plan .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plan .ph b{font-size:15px}
+.plan .ph span{font:700 13px var(--fn);color:var(--gold-2)}
+.plan .mo{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px}
+.plan .mo b{font:700 22px var(--fn);color:var(--gold)}
+.plan dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:0;font-size:13px}
+.plan dt{color:var(--muted)}.plan dd{margin:0}
+textarea.cp{position:fixed;opacity:0;pointer-events:none;inset:0;width:1px;height:1px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,13,19,.96);display:none;align-items:center;justify-content:center;padding:14px;flex-direction:column;gap:10px}
+.lb.on{display:flex}
+.lb{touch-action:none;-webkit-user-select:none;user-select:none}
+.lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;touch-action:none;cursor:zoom-in;transform-origin:50% 50%;-webkit-user-drag:none}
+.lb.zoomed img{cursor:grab}.lb.zoomed p{opacity:0}
+.lb .zc{direction:ltr;position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline:0;margin:0 auto;width:max-content;display:flex;gap:6px}
+.lb .zc button{min-width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font:700 18px var(--f);cursor:pointer}
+.lb.single .nav{display:none}
+.lb .close,.lb .nav,.lb .zc{z-index:2}
+.phero img,.person img{cursor:zoom-in}
+.lb p{color:#eee;font-size:14px;text-align:center}
+.lb .close{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-start:12px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:24px;cursor:pointer}
+.lb .prev{inset-inline-end:10px}.lb .next{inset-inline-start:10px}
+
+footer{border-top:1px solid var(--line);padding:24px 0 30px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer img{height:28px;width:auto}
+footer .credit{display:grid;gap:2px;text-align:end}
+footer .credit span:first-child{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- motion (light: transform/opacity only, no libraries; all off under reduced-motion) ---------- */
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes kb2{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes zin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  /* hero: slow Ken Burns drift + text cascade on load */
+  .hero .slides img{transition:opacity 1.6s ease,transform 9s linear}
+  .hero.go .slides img.on{transform:scale(1.07)}
+  .hero .wrap>*{animation:up .75s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero .wrap>:nth-child(2){animation-delay:.1s}
+  .hero .wrap>:nth-child(3){animation-delay:.2s}
+  .hero .wrap>:nth-child(4){animation-delay:.3s}
+  /* project hero + cards */
+  .phero img{animation:kb2 6s cubic-bezier(.2,.6,.2,1) backwards}
+  .phero .cap{animation:up .8s .2s cubic-bezier(.2,.7,.2,1) backwards}
+  .pcard{animation:up .55s cubic-bezier(.2,.7,.2,1) backwards}
+  .pcard:nth-child(2){animation-delay:.06s}.pcard:nth-child(3){animation-delay:.12s}.pcard:nth-child(4){animation-delay:.18s}.pcard:nth-child(5){animation-delay:.24s}.pcard:nth-child(n+6){animation-delay:.3s}
+  /* nav, lightbox, broker gate */
+  .tab{transition:background .25s,color .25s}
+  .bnav a[aria-current="true"] svg{animation:pop .4s ease}
+  .lb.on img{animation:zin .25s ease}
+  .gate form>*{animation:up .6s cubic-bezier(.2,.7,.2,1) backwards}
+  .gate form>:nth-child(2){animation-delay:.08s}.gate form>:nth-child(3){animation-delay:.16s}.gate form>:nth-child(4){animation-delay:.24s}.gate form>:nth-child(5){animation-delay:.32s}
+  /* scroll reveal (JS adds .mo to <html> and .rv/.in to elements, then removes them after the reveal) */
+  .mo .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .mo .rv.in{opacity:1;transform:none}
+  .mo .head h2::after{width:0;transition:width .8s cubic-bezier(.2,.7,.2,1) .25s}
+  .mo .head.in h2::after,.mo .head:not(.rv) h2::after{width:56px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .2s ease,box-shadow .2s ease,background .2s,border-color .2s,color .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(197,161,87,.22)}
+  .btn.ghost:hover{box-shadow:none}
+  .btn:active{transform:translateY(1px);box-shadow:none}
+  .pcard{transition:border-color .25s,transform .35s,box-shadow .35s}
+  .pcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .tile img{transition:transform .8s ease}.tile:hover img{transform:scale(1.06)}
+  .person,.grp,.aic{transition:transform .3s ease}.person:hover,.grp:hover,.aic:hover{transform:translateY(-3px)}
+}
+@media print{.rv{opacity:1!important;transform:none!important}}
+
+/* ---------- glass wordmark over the hero (50% white glass, baked in the image) ---------- */
+.hero .wm{position:absolute;z-index:1;top:34%;inset-inline:0;margin:0 auto;transform:translateY(-50%);width:clamp(240px,42vw,560px);height:auto;pointer-events:none;user-select:none}
+@keyframes wmin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.hero .wm{animation:wmin 1.4s .35s ease backwards}}
+
+/* ---------- PDF offer (rendered off-screen, A4 at 794px) ---------- */
+#pdfHost{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
+.pdf{width:794px;background:#fff;color:#1c2431;font-family:var(--f);font-size:13px;line-height:1.6}
+.pdf .pg{width:794px;height:1122px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pdf .top{background:#1c2431;color:#f3efe8;padding:22px 36px;display:flex;justify-content:space-between;align-items:center}
+.pdf .top img{height:46px}
+.pdf .top .t{text-align:start}
+.pdf .top .t b{display:block;font-size:22px;color:#c5a157}
+.pdf .top .t span{font-size:12px;color:#cfd5df}
+.pdf .heroimg{height:250px;position:relative}
+.pdf .heroimg img{width:100%;height:100%;object-fit:cover}
+.pdf .heroimg div{position:absolute;inset:auto 0 0 0;padding:14px 36px;background:linear-gradient(to top,rgba(28,36,49,.92),rgba(28,36,49,0));color:#fff}
+.pdf .heroimg b{font-size:26px;display:block;line-height:1.3}
+.pdf .heroimg span{font-size:13px;color:#e8d9b5}
+.pdf .body{padding:22px 36px 60px;display:grid;gap:16px;align-content:start;flex:1;overflow:hidden}
+.pdf .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pdf h4{margin:0 0 8px;font-size:15px;color:#1c2431;border-bottom:2px solid #c5a157;padding-bottom:4px;display:inline-block}
+.pdf .code{font:700 24px var(--fn);color:#a9843a;direction:ltr;text-align:end}
+.pdf dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}
+.pdf dt{color:#5a6577}.pdf dd{margin:0;font-weight:700}
+.pdf .tot{margin-top:10px;background:#1c2431;color:#fff;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.pdf .tot b{font:700 24px var(--fn);color:#c5a157}
+.pdf .planbox{border:1px solid #e2dccf;border-radius:10px;height:430px;display:grid;place-items:center;padding:8px;background:#fff}
+.pdf .planbox img{max-width:100%;max-height:410px;object-fit:contain}
+.pdf .cap{font-size:11px;color:#5a6577;margin-top:4px}
+.pdf table{width:100%;border-collapse:collapse;font-size:12.5px}
+.pdf th{background:#1c2431;color:#f3efe8;font-weight:600;padding:8px 6px;text-align:center}
+.pdf td{padding:8px 6px;border-bottom:1px solid #e7e1d5;text-align:center}
+.pdf td:first-child,.pdf th:first-child{text-align:start;padding-inline-start:10px}
+.pdf tr:nth-child(even) td{background:#f8f5ef}
+.pdf td b{color:#a9843a;font-family:var(--fn)}
+.pdf .terms{background:#f3efe8;border-inline-start:4px solid #c5a157;border-radius:6px;padding:12px 16px;font-size:12px;color:#3b4659;display:grid;gap:4px}
+.pdf .foot{position:absolute;left:0;right:0;bottom:0;background:#1c2431;color:#cfd5df;padding:12px 36px;font-size:11px;display:flex;justify-content:space-between;align-items:center}
+.pdf .foot b{color:#c5a157}
+.pdf .facts2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.pdf .facts2 div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e2dccf;padding:4px 0}
+.pdf .facts2 span{color:#5a6577}
+.pdf .cover{height:560px;position:relative}
+.pdf .cover img{width:100%;height:100%;object-fit:cover}
+.pdf .cover div{position:absolute;inset:auto 0 0 0;padding:26px 36px;background:linear-gradient(to top,rgba(28,36,49,.95),rgba(28,36,49,0));color:#fff}
+.pdf .cover b{font-size:38px;display:block;line-height:1.25}
+.pdf .cover span{font-size:15px;color:#e8d9b5}
+.pdf .usps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.pdf .usps li{padding-inline-start:16px;position:relative}
+.pdf .usps li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:7px;height:7px;border-radius:50%;background:#c5a157}
+.pdf .pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pdf .pchips span{border:1px solid #e2dccf;border-radius:99px;padding:2px 10px;font-size:11.5px;background:#faf8f3}
+.pdf .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdf .gal img{width:100%;height:190px;object-fit:cover;border-radius:8px}
+.pdf .bigimg{border:1px solid #e2dccf;border-radius:10px;display:grid;place-items:center;padding:8px;height:760px}
+.pdf .bigimg img{max-width:100%;max-height:740px;object-fit:contain}
+.pdf p.tx{margin:0;color:#3b4659}
+
+/* broker password gate */
+.gate{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-items:center;padding:24px}
+.gate[hidden]{display:none}
+.gate form{width:min(360px,100%);display:grid;gap:14px;text-align:center}
+.gate img{height:64px;margin:0 auto 6px}
+.gate input{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--navy-2);color:var(--ink);font:700 22px var(--fn);text-align:center;letter-spacing:.3em}
+.gate .err{color:var(--warn);font-size:14px;min-height:1.4em}
+.gate p{color:var(--muted);font-size:14px}
+
+.step-sec{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:22px}
+.stepn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-dark);font:700 15px var(--fn);margin-inline-end:8px;vertical-align:middle}
+h3.sub{margin-top:8px;font-size:17px;color:var(--gold-2)}
+.mapbox{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--navy-2);aspect-ratio:4/3}
+@media (min-width:760px){.mapbox{aspect-ratio:16/10}}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+a.ut{text-decoration:none;color:inherit;cursor:pointer;transition:border-color .2s}
+a.ut:hover{border-color:var(--gold)}
+.ut .pl-mini{grid-column:1/-1;display:grid;gap:4px;font-size:13px}
+.ut .pl-mini div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+.ut .pl-mini span{color:var(--muted)}
+.ut .pl-mini b{color:var(--ink);font-weight:600}
+.ut .go{grid-column:1/-1;text-align:center;font-weight:700;color:var(--ink-dark);background:var(--gold);border-radius:10px;padding:8px;margin-top:4px}
+</style>
+<meta name="robots" content="noindex"><script>window.EDIT_CFG={"endpoint": "https://script.google.com/macros/s/AKfycbz-I67roZ0P3-JHgO5QOuDjw5g7n5YNaA9913xlFebz0qxNP33MQl95YOy81fRiX9KXFQ/exec"};</script></head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="الرئيسية"><img src="img/ashraaf-logo-header.png" alt="الأشراف"></a>
+    <nav class="tabs" aria-label="أقسام الموقع">
+      <a class="tab" href="#home" data-tab="home">الرئيسية</a>
+      <a class="tab" href="#projects" data-tab="projects">سكني</a>
+      <a class="tab" href="#commercial" data-tab="commercial">تجاري</a>
+      <a class="tab" href="#plans" data-tab="plans">احسب قسطك</a>
+    </nav>
+    <span class="sp"></span>
+    <span class="edtag" id="edTag" hidden>Sales</span>
+    <button class="fs" type="button" id="fsBtn">Full Screen</button>
+  </div>
+</div>
+
+<nav class="bnav" aria-label="أقسام الموقع">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
+  <a href="#projects" data-tab="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>سكني</a>
+  <a href="#commercial" data-tab="commercial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18l-1.5-5h-15z"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>تجاري</a>
+  <a href="#plans" data-tab="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>احسب قسطك</a>
+</nav>
+
+<main>
+
+<!-- ========== HOME (from the Broker Orientation deck) ========== -->
+<section data-sec="home" class="on">
+  <header class="hero">
+    <div class="slides" aria-hidden="true">
+      <img class="on" src="img/quest-hero.jpg" alt="">
+      <img src="img/reveal-hero.jpg" alt="">
+      <img src="img/serenity-hero.jpg" alt="">
+      <img src="img/noa-lake.jpg" alt="">
+    </div>
+    <img class="wm" src="img/wordmark-glass.webp" width="789" height="180" alt="al ashraaf" decoding="async">
+    <div class="wrap">
+      <h1>مطوّر عقاري مصري من 1980، بتديره تلات أجيال من عيلة واحدة</h1>
+      <p class="tag">أكبر محفظة مشروعات سكنية وتجارية بالعبور والعبور الجديدة</p>
+      <div class="cta">
+        <a class="btn" href="#plans">احسب قسطك</a>
+        <a class="btn ghost" href="#projects">المشاريع السكنية</a>
+        <a class="btn ghost" href="#commercial">المشاريع التجارية</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>310</b><span>مشروع</span></div>
+      <div class="stat"><b>+5,000</b><span>عميل</span></div>
+      <div class="stat"><b>95,000 <small>م³</small></b><span>خرسانة مسلحة</span></div>
+      <div class="stat"><b>3</b><span>شهادات ISO</span></div>
+    </div>
+    <div class="isoline"><span class="num">ISO 9001</span><span class="num">ISO 14001</span><span class="num">ISO 45001</span><span>الشركة الشقيقة: منصات / المرتقى</span></div>
+  </div>
+
+  <div class="wrap pad">
+    <div class="sec">
+      <div class="head"><div class="kicker"><span class="en">Track record</span> · سابقة الأعمال</div><h2>مشاريعنا وأماكنها</h2></div>
+      <div class="track">
+        <div class="trow"><span class="cnt">20+</span><span class="per">1980 – 2000</span><span class="ar">مدينة نصر، العاشر من رمضان، 6 أكتوبر</span></div>
+        <div class="trow"><span class="cnt">40+</span><span class="per">2000 – 2015</span><span class="ar">العباسية، باب الشعرية، وسط البلد، العتبة، شارع يوسف سليمان، القاهرة الجديدة</span></div>
+        <div class="trow"><span class="cnt">220+</span><span class="per">2015 – 2025</span><span class="ar">القاهرة الجديدة: الأندلس، اللوتس، بيت الوطن، النرجس الجديدة، مولات</span></div>
+        <div class="trow"><span class="cnt">15+</span><span class="per">2020 – 2025</span><span class="ar">العبور الجديدة: مولات وكمبوند Mid Park</span></div>
+        <div class="trow"><span class="cnt">6+</span><span class="per">2020 – 2025</span><span class="ar">العبور: Reveal، Serenity، Quest Mall، Quest Towers، Noa، Nxt، Serenity Walk</span></div>
+        <div class="trow"><span class="cnt">4+</span><span class="per">محطات وقود</span><span class="ar"><span class="pl">OLA</span> ×3 · <span class="pl">Total</span> ×1</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="head"><div class="kicker"><span class="en">Management</span> · الإدارة</div><h2>تلات أجيال، عيلة واحدة</h2></div>
+      <div class="mgmt">
+        <div class="person"><img src="img/mgmt-amin.jpg" alt="م. أمين مسعود" loading="lazy"><div><b>م. أمين مسعود</b><span class="role">المؤسس («الأب الروحي»)</span><ul class="roles"><li>عضو مجلس النواب عن دائرة الزاوية والشرابية</li><li>وكيل أول لجنة الإسكان والمرافق والمجتمعات العمرانية بمجلس النواب</li></ul></div></div>
+        <div class="person"><img src="img/mgmt-ahmed.jpg" alt="م. أحمد أمين مسعود" loading="lazy"><div><b>م. أحمد أمين مسعود</b><span class="role">رئيس مجلس إدارة مجموعة الأشراف</span><ul class="roles"><li>رئيس مجلس إدارة شركة منصات للتطوير العقاري</li><li>رئيس مجلس إدارة شركة المرتقى للتطوير العقاري</li><li>نائب رئيس مجلس الإدارة بجمعية مطوري القاهرة الجديدة والعاصمة الإدارية</li><li>أمين أمانة العمل الجماهيري بحزب مستقبل وطن</li><li>عضو مجلس إدارة بشركة النادي الأهلي للمنشآت الرياضية</li><li>عضو مجلس إدارة بغرفة التطوير العقاري المصرية</li></ul></div></div>
+        <div class="person"><img src="img/mgmt-mohamed.jpg" alt="د. محمد أمين مسعود" loading="lazy"><div><b>د. محمد أمين مسعود</b><span class="role">مدير القطاع التجاري بمجموعة شركات الأشراف</span><ul class="roles"><li>مدير القطاع التجاري بشركة منصات للتطوير العقاري</li><li>مدير القطاع التجاري بشركة المرتقى للتطوير العقاري</li></ul></div></div>
+        <div class="person"><img src="img/mgmt-mahmoud.jpg" alt="م. محمود أمين مسعود" loading="lazy"><div><b>م. محمود أمين مسعود</b><span class="role">المدير العام ومدير الإدارة الهندسية بمجموعة شركات الأشراف</span><ul class="roles"><li>المدير العام ومدير الإدارة الهندسية بشركة منصات للتطوير العقاري</li><li>المدير العام ومدير الإدارة الهندسية بشركة المرتقى للتطوير العقاري</li></ul></div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="head"><div class="kicker"><span class="en">Partners in success</span> · شركاء النجاح</div><h2>شركاؤنا</h2></div>
+      <div class="groups">
+        <div class="grp"><h3>التصميم والاستشارات الهندسية</h3><ul><li class="pl">Pinnacle Design Studios</li><li class="pl">Moharram Bakhoum</li><li class="pl">YBA</li><li>Renovation Eslam Sedik</li><li class="pl">LDP + Partners</li><li class="pl">JARA Consultancy</li></ul></div>
+        <div class="grp"><h3>الطاقة والوقود</h3><ul><li class="pl">TotalEnergies</li><li class="pl">OLA Energy</li></ul></div>
+        <div class="grp"><h3>معانا كمان</h3><ul><li class="pl">Vodafone Home Compound</li><li class="pl">e&</li><li class="pl">Holiday Inn by IHG</li><li class="pl">Birdnest</li><li>Three Arrows</li></ul></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="head"><div class="kicker"><span class="en">Our trusted investors</span> · براندات معانا</div><h2>براندات بتستثمر معانا</h2></div>
+      <div class="groups four">
+        <div class="grp"><h3>مطاعم وكافيهات (F&amp;B)</h3><ul><li>ستاربكس</li><li>كنتاكي</li><li>بيتزا هت</li><li>برجر كينج</li><li>كريسبي كريم</li><li>ويمبي</li><li>مرحبا</li><li>بريدفاست</li><li>كانساس</li></ul></div>
+        <div class="grp"><h3>بنوك</h3><ul><li>البنك التجاري الدولي (CIB)</li><li>بنك مصر</li><li>البنك الأهلي المصري</li><li>بنك ABC</li><li>بنك فاب مصر</li><li>بنك القاهرة</li><li>إي بنك</li><li>بنك التجاري وفا</li></ul></div>
+        <div class="grp"><h3>صحة ورعاية</h3><ul><li>معمل ألفا</li><li>بيوديرما</li><li>صيدلية العزبي</li></ul></div>
+        <div class="grp"><h3>سيارات واتصالات</h3><ul><li>كونتيننتال</li><li>بيريلي</li><li>عربكوم</li></ul></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="ai">
+        <div class="head"><div class="kicker">إدارة المبيعات</div><h2>أول إدارة مبيعات بأدوات الذكاء الاصطناعي في العبور</h2></div>
+        <div class="aicards">
+          <div class="aic"><h3>أداة واحدة لكل مشاريعك</h3><p>تجمع كل المشاريع اللي بتشتغل عليها في مكان واحد.</p></div>
+          <div class="aic"><h3>إعلانات وصور بالذكاء الاصطناعي</h3><p>أدوات تساعدك تعمل إعلانات وصور تفيدك في شغلك اليومي.</p></div>
+          <div class="aic"><h3>قيّم مستواك وطوّر مستواك</h3><p>هتعرف تقيّم مستواك مع كل مكالمة وكل ميتنج، وتعرف نقط القوة والضعف وتشتغل عليها. والذكاء الاصطناعي مش بس هيقولك فين نقط القوة والضعف، ده كمان هيقولك تشتغل إزاي، كأن معاك مدير تطوير 24 ساعة.</p></div>
+          <div class="aic"><h3>شغّالين دلوقتي</h3><p>على أول أداة ذكاء اصطناعي في العبور، تقدر تتواصل مع العملاء مباشرة، وتشرح لهم المشروعات، وتحدد معاهم ميتنج في مقر الشركة.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="head"><div class="kicker"><span class="en">Obour vs New Obour</span> · مقارنة</div><h2>مدينة العبور ومدينة العبور الجديدة</h2></div>
+      <div class="cmp">
+        <div class="cr ch"><div class="cl">وجه المقارنة</div><div class="cc">مدينة العبور</div><div class="cc n">مدينة العبور الجديدة</div></div>
+        <div class="cr"><div class="cl">جيل المدينة</div><div class="cc">مدن الجيل الثاني</div><div class="cc n">مدن الجيل الرابع</div></div><div class="cr"><div class="cl">عدد مدن الجيل</div><div class="cc">الجيل الثاني: 6 مدن</div><div class="cc n">الجيل الرابع: 37 مدينة</div></div><div class="cr"><div class="cl">سنة قرار الإنشاء</div><div class="cc">1982 (قرار رقم 1290)</div><div class="cc n">2016 (قرار رقم 249)</div></div><div class="cr"><div class="cl">المساحة الإجمالية</div><div class="cc">16,063 فداناً (~67.5 كم²)</div><div class="cc n">58,914 فداناً (238.42 كم²)</div></div><div class="cr"><div class="cl">الكتلة السكنية والعمرانية</div><div class="cc">5,113 فداناً سكنياً (31.8% من الكتلة)</div><div class="cc n">22,000 فدان كتلة عمرانية (منها 2,200 فدان سكني مخصص و2,600 فدان مرحلة أولى)</div></div><div class="cr"><div class="cl">عدد السكان المستهدف</div><div class="cc">1.05 – 1.09 مليون نسمة (الحالي المحدث: 661.6 ألف)</div><div class="cc n">2.9 مليون نسمة</div></div><div class="cr"><div class="cl">الكثافة السكانية (نسمة / كم²)</div><div class="cc">10,500 – 11,700 نسمة/كم² مستهدفة (44–49 فرد/فدان)</div><div class="cc n">~12,160 نسمة/كم² مستهدفة (نحو 49 فرد/فدان)</div></div><div class="cr"><div class="cl">المسطحات الخضراء</div><div class="cc">حزام أخضر 1,541 فداناً + مسطحات منفذة 1.2 – 9.2 مليون م² (و9 ملايين م² مستقبلاً)</div><div class="cc n">أحزمة خضراء وزراعية للهيئة 16,649 فداناً + مشروع الحديقة المركزية الكبرى</div></div><div class="cr"><div class="cl">عدد الأحياء السكنية</div><div class="cc">11 – 12 حياً سكنياً</div><div class="cc n">نحو 37 حياً سكنياً</div></div><div class="cr"><div class="cl">الموقع والمحاور الرئيسية</div><div class="cc">الكيلو 26 إسماعيلية، والكيلو 9–15 بلبيس، ومحاذية للدائري الإقليمي</div><div class="cc n">الكيلو 26–48 إسماعيلية، والكيلو 15–25 بلبيس، والدائري الأوسطي والإقليمي ومحور 30 يونيو والـ LRT</div></div><div class="cr"><div class="cl">الاستثمارات الحكومية المنفذة</div><div class="cc">6.09 مليار جنيه</div><div class="cc n">تجاوزت 10 مليارات جنيه (ومستهدف 115 ملياراً خلال 5 سنوات)</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="tiles">
+        <a class="tile" href="#projects"><img src="img/reveal-hero.jpg" alt="" loading="lazy"><span><b>سكني</b><small>Reveal · Serenity · Quest Towers · NOA · Mid Park</small></span></a>
+        <a class="tile" href="#commercial"><img src="img/comm-quest-mall.jpg" alt="" loading="lazy"><span><b>تجاري</b><small>مولات العبور والعبور الجديدة</small></span></a>
+        <a class="tile" href="#plans"><img src="img/serenity-hero.jpg" alt="" loading="lazy"><span><b>احسب قسطك</b><small>السعر وكل أنظمة السداد وعرض PDF</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESIDENTIAL ========== -->
+<section data-sec="projects">
+  <div class="wrap pad">
+    <div class="head" style="margin-bottom:16px"><div class="kicker">المشاريع السكنية</div><h2>اختار المشروع</h2></div>
+    <div id="pcards" role="group" aria-label="اختيار المشروع"></div>
+    <div id="projBox"></div>
+  </div>
+</section>
+
+<!-- ========== COMMERCIAL ========== -->
+<section data-sec="commercial">
+  <div class="wrap pad">
+    <div class="head" style="margin-bottom:16px"><div class="kicker">المشاريع التجارية في العبور والعبور الجديدة</div><h2>اختار المشروع</h2></div>
+    <div id="ccards" role="group" aria-label="اختيار المشروع التجاري"></div>
+    <div id="commBox"></div>
+  </div>
+</section>
+
+<!-- ========== CALCULATOR ========== -->
+<section data-sec="plans">
+  <div class="wrap pad">
+    <div class="head" style="margin-bottom:16px"><div class="kicker">احسب قسطك</div><h2>السعر وأنظمة السداد</h2><p class="lede" id="calcLede">اختار المشروع ونوع الوحدة والوحدة، وهيظهرلك السعر وكل أنظمة السداد. تقدر تنسخ العرض أو تطلعه PDF.</p></div>
+    <div class="card calc">
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><div class="field"><label for="cProj">المشروع</label><select id="cProj"></select></div></div>
+        <div class="step"><span class="sn">2</span><div class="field"><label for="cType">نوع الوحدة</label><select id="cType"></select></div></div>
+        <div class="step" id="cUnitStep"><span class="sn">3</span><div class="field"><label for="cUnit">الوحدة</label><select id="cUnit"></select></div></div>
+      </div>
+      <div class="offer" id="cOffer" aria-live="polite"></div>
+    </div>
+    <p class="note" id="calcNote" style="margin-top:14px"></p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><img src="img/ashraaf-logo-header.png" alt="الأشراف"><div class="credit"><span>Developed By Claude (Ahmed Awad)</span><a href="https://wa.me/201061121155" target="_blank" rel="noopener">واتساب: <span class="num">01061121155</span></a></div></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصور">
+  <button class="btn close" type="button" data-act="close">إغلاق ✕</button>
+  <button class="nav prev" type="button" data-act="prev" aria-label="الصورة اللي قبلها">›</button>
+  <button class="nav next" type="button" data-act="next" aria-label="الصورة اللي بعدها">‹</button>
+  <div class="zc" role="group" aria-label="التكبير"><button type="button" data-act="zout" aria-label="تصغير">−</button><button type="button" data-act="zreset" aria-label="الحجم الأصلي">100%</button><button type="button" data-act="zin" aria-label="تكبير">+</button></div>
+  <img alt=""><p></p>
+</div>
+<div id="pdfHost" aria-hidden="true"></div>
+
+<script src="pdfkit.js" defer></script>
+<script>
+window.__NOVID=true;window.DATA = {"built": "2026-12-14", "residential": [{"project": "Reveal", "project_name_ar": "ريفيل", "project_type": "كمبوند سكني ذكي", "city": "العبور", "district": "الحي السادس", "location_description": "قلب العبور قرب جمعية أحمد عرابي، على أعلى ربوة طبيعية في المدينة", "main_roads": "محور العبور الرئيسي", "nearby_landmarks": "أكبر حديقة في العبور (1,071 فدان)، جمعية أحمد عرابي", "travel_times": "مصر الجديدة 20 د، التجمع 20 د، مدينة نصر 30 د، التحرير 30 د", "google_maps_link": "https://maps.app.goo.gl/PNe5YieAnSXSLe7aA", "land_area_feddan": "16", "land_area_m2": "67,200", "built_up_pct": "25%", "green_open_pct": "75%", "buildings_count": "24", "floors": "أرضي + 5", "total_units": "", "unit_types": "استوديو، شقق، دوبلكس، جاردن فيلا، سكاي فيلا، Guest House", "finishing": "نصف تشطيب (محاره وحلوق)", "delivery": "خلال 3 سنوات من تاريخ التعاقد", "construction_status": "نسبة التنفيذ 50%", "consultant": "Pinnacle Engineering Consultancy \\ د م شريف سليم", "partners": "Vodafone (البنية التحتية الذكية)", "amenities": "مساحات خضراء ولاندسكيب، بحيرات, 3 حمامات سباحة, تراك للجري والعجل, كلوب هاوس, ملاعب, امن وحراسه, عمال نظافه, مول Reveal على مساحة 3 فدان, منطقه لالعاب الاطفال", "parking_type": "جراجات تحت الأرض، مفيش عربيات جوه الممرات السكنية", "security_smart": "Smart Gates - Smart Irrigation System - Smart CCTV Systems - Vodafone Triple Play - Internet Fiber Cabels - Lighting Motion Sensers", "usp_1": "أول كمبوند ذكي متكامل في العبور بالتعاون مع فودافون في العبور", "usp_2": "شقق Guest House فندقية يقدر المالك يأجّرها أو يستضيف فيها", "usp_3": "أعلى ربوة في العبور: هوا نقي وإطلالات مفتوحة على أكبر مساحة خضراء", "usp_4": "تنوع أنواع الوحدات", "brochure_link": "https://drive.google.com/file/d/1MKZhavsbzx5YkrUlF9ifODOiUWMsqN9f/view?usp=sharing", "masterplan_link": "https://drive.google.com/file/d/1U1WxzYJtUcoPHuiqrFiGnhkqOgf5aSbq/view?usp=sharing", "media_link": "https://drive.google.com/drive/folders/1BlDImOncx39C4Kj8PGTvMtaZuldSZFeR?usp=sharing", "last_verified": "2026-11-22", "bedrooms_available": "1، 2، 3", "duplex_available": "نعم", "garden_roof_units": "نعم (أرضي بحديقة)", "clubhouse": "كلوب هاوس بملعبين Padel", "pools": "3 حمامات سباحه", "schools_nearby": "", "hospitals_nearby": "دار اليسر", "hotel_services": "", "rental_option": "", "pet_friendly": "", "brochure_ids": ["1MKZhavsbzx5YkrUlF9ifODOiUWMsqN9f"], "masterplan_ids": ["1U1WxzYJtUcoPHuiqrFiGnhkqOgf5aSbq"], "media_ids": ["1BlDImOncx39C4Kj8PGTvMtaZuldSZFeR"]}, {"project": "Serenity", "project_name_ar": "سيرينيتي", "project_type": "كمبوند سكني", "city": "العبور", "district": "الحي الخامس", "location_description": "على ربوة مرتفعة عند مدخل الحي الخامس", "main_roads": "شارع دكتوره سميره موسى مع تقاطع شارع د يحيى المشد", "nearby_landmarks": "مستشفى فريد حبيب، مدارس The Continental وكليوباترا والبيان، نادي العبور", "travel_times": "مصر الجديدة 20 د، التجمع 20 د، مدينة نصر 30 د، التحرير 30 د", "google_maps_link": "https://maps.app.goo.gl/vHZSh4f2zL2uqhDq7", "land_area_feddan": "13", "land_area_m2": "54,600", "built_up_pct": "16%", "green_open_pct": "84%", "buildings_count": "18", "floors": "أرضي + 5", "total_units": "", "unit_types": "شقق (غرفة، غرفتين، 3 غرف)", "finishing": "نصف تشطيب (محاره وحلوق)", "delivery": "خلال 3 سنوات من تاريخ التعاقد", "construction_status": "نسبة التنفيذ 70%", "consultant": "Renovation YBA", "partners": "Vodafone (البنية التحتية الذكية)", "amenities": "حمامين سباحة Curved Pools، نوافير، جيم مفتوح، Innovation Hubs، أسطح خضراء وحدائق رأسية، نظام فرز وإدارة نفايات، مول Serenity Walk على الواجهة, تراك للجري والعجل, كلوب هاوس, ملاعب, امن وحراسه, عمال نظافه, منطقه لالعاب الاطفال", "parking_type": "جراجات تحت الأرض، مفيش عربيات جوه الممرات السكنية", "security_smart": "Smart Gates - Smart Irrigation System - Smart CCTV Systems - Vodafone Triple Play - Internet Fiber Cabels - Lighting Motion Sensers", "usp_1": "أول كمبوند بمفهوم الصحة الشاملة Holistic Health & Eco-Friendly", "usp_2": "أعلى نسبة مساحات خضراء في العبور 84% وإطلالة مفتوحة لكل وحدة", "usp_3": "أسطح خضراء وحدائق رأسية بتقلل الحرارة واستهلاك الطاقة", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1uBjTrHiMcYhCAtKoRzq4ol6fyevAjXua/view?usp=sharing", "masterplan_link": "https://drive.google.com/file/d/14ZDUOdVAqCZSCOuu_tAI52DdsfwlpjPV/view?usp=sharing", "media_link": "https://drive.google.com/drive/folders/1Bi8sUWp7R-tf47L646YZH0yC0VGOtrot?usp=sharing", "last_verified": "2026-11-22", "bedrooms_available": "1، 2، 3", "duplex_available": "لا", "garden_roof_units": "نعم (أرضي بحديقة)", "clubhouse": "كلوب هاوس", "pools": "حمامين سباحة انسيابيين", "schools_nearby": "The Continental، كليوباترا، البيان", "hospitals_nearby": "فريد حبيب", "hotel_services": "", "rental_option": "", "pet_friendly": "", "brochure_ids": ["1uBjTrHiMcYhCAtKoRzq4ol6fyevAjXua"], "masterplan_ids": ["14ZDUOdVAqCZSCOuu_tAI52DdsfwlpjPV"], "media_ids": ["1Bi8sUWp7R-tf47L646YZH0yC0VGOtrot"]}, {"project": "NOA", "project_name_ar": "نوا", "project_type": "مجتمع سكني بوتيك على البحيرة", "city": "العبور", "district": "الحي الرابع والحي الخامس", "location_description": "Lake-Front Living، شعاره Above The Ordinary", "main_roads": "على تقاطع شارع الجلاء مع شارع ممشى الحي الخامس", "nearby_landmarks": "وجود اول فندق 5 نجوم بقلب المشروع", "travel_times": "مصر الجديدة 20 د، التجمع 20 د، مدينة نصر 30 د، التحرير 30 د", "google_maps_link": "https://maps.app.goo.gl/15HaLmjuXJyMDhKB8", "land_area_feddan": "65", "land_area_m2": "273,000", "built_up_pct": "18%", "green_open_pct": "82%", "buildings_count": "", "floors": "", "total_units": "", "unit_types": "Float-Studio، Twin Villa، View-Villa، Villa A (مفيش شقق تقليدية)", "finishing": "طوب احمر بدون محاره", "delivery": "خلال 3 سنوات من تاريخ التعاقد", "construction_status": "نسبة التنفيذ 0%", "consultant": "Azure / م. عمر عقيل (Omar Okail)", "partners": "Vodafone (البنية التحتية الذكية)", "amenities": "فندق عالمي، جيم ونادي صحي على البحيرة، كلوب هاوس بإطلالة مائية، مساحات عمل مشتركة على المية، Pet-Friendly Walk، مناطق أطفال تراك للجري والعجل, كلوب هاوس, ملاعب, امن وحراسه, عمال نظافه, منطقه لالعاب الاطفال", "parking_type": "جراجات تحت الأرض، مفيش عربيات جوه الممرات السكنية الا في مرحله a villa", "security_smart": "Smart Gates - Smart Irrigation System - Smart CCTV Systems - Vodafone Triple Play - Internet Fiber Cabels - Lighting Motion Sensers", "usp_1": "مفيش شقق تقليدية: استوديوهات عائمة وفيلات بس", "usp_2": "إطلالات مباشرة على البحيرة بتجربة شبه المنتجعات", "usp_3": "خدمات فندقية للملاك من فندق دولي جوه الكمبوند", "usp_4": "إمكانية الشراء بدون مقدم", "brochure_link": "https://drive.google.com/file/d/1k4LXtrRM6pcd2X6zRrNvrLTa4rDl76BL/view?usp=sharing", "masterplan_link": "https://drive.google.com/file/d/1CfiYYBTds9nt8LhoYpa-0cPbgvtlduPB/view?usp=sharing https://drive.google.com/file/d/1zgiB-YTtkuxPORX19Wy7halQO3Yz97B8/view?usp=sharing", "media_link": "https://drive.google.com/drive/folders/1tzqmOhng8b4sVGlFwZuQ1Mbggnv4dTEi?usp=sharing", "last_verified": "2026-11-22", "bedrooms_available": "", "duplex_available": "نعم (Garden Villa وView Villa)", "garden_roof_units": "نعم (حدائق وروف في الفيلات)", "clubhouse": "كلوب هاوس بإطلالة مائية", "pools": "حمام سباحة في الكلوب هاوس", "schools_nearby": "", "hospitals_nearby": "فريد حبيب", "hotel_services": "YES (فندق دولي)", "rental_option": "", "pet_friendly": "نعم (Pet-Friendly Walk)", "brochure_ids": ["1k4LXtrRM6pcd2X6zRrNvrLTa4rDl76BL"], "masterplan_ids": ["1CfiYYBTds9nt8LhoYpa-0cPbgvtlduPB", "1zgiB-YTtkuxPORX19Wy7halQO3Yz97B8"], "media_ids": ["1tzqmOhng8b4sVGlFwZuQ1Mbggnv4dTEi"]}, {"project": "Quest Towers", "project_name_ar": "كويست تاورز", "project_type": "أبراج سكنية", "city": "العبور", "district": "الحي الترفيهي", "location_description": "قلب العبور، خطوات من Quest Commercial City (بنوك ومطاعم)", "main_roads": "محور العبور الرئيسي مع تقاطع شارع ام المصريين المعروف باسم (اشرع دار مصر)", "nearby_landmarks": "كارفور، نادي العبور، مستشفى فريد حبيب، المدارس الدولية", "travel_times": "مصر الجديدة 20 د، التجمع 20 د، مدينة نصر 30 د، التحرير 30 د", "google_maps_link": "https://maps.app.goo.gl/dHPvFi3ZyJoydxzj9", "land_area_feddan": "5", "land_area_m2": "21,000", "built_up_pct": "18%", "green_open_pct": "82%", "buildings_count": "3", "floors": "أرضي + 12", "total_units": "", "unit_types": "شقق متكررة، أرضي بحديقة، Sky Villa دوبلكس", "finishing": "طوب احمر بدون محاره", "delivery": "خلال 3 سنوات من تاريخ التعاقد", "construction_status": "نسبة التنفيذ 5%", "consultant": "Devcon", "partners": "Vodafone (البنية التحتية الذكية)", "amenities": "Flying GYM، Sky Pool، Sky Paddle على الروف، Sky BBQ، Wi-Fi عام، مولدات كهربا، مسجد، أنظمة إطفاء, تراك للجري والعجل, كلوب هاوس, ملاعب, امن وحراسه, عمال نظافه, منطقه لالعاب الاطفال", "parking_type": "جراجات تحت الأرض، مفيش عربيات جوه الممرات السكنية", "security_smart": "Smart Gates - Smart Irrigation System - Smart CCTV Systems - Vodafone Triple Play - Internet Fiber Cabels - Lighting Motion Sensers", "usp_1": "أول برج سكني في العبور بإطلالة على أفق المدينة", "usp_2": "أول جيم ومسبح معلقين Flying GYM & Sky Pool في المنطقة", "usp_3": "متصل بمدينة تجارية متكاملة (تجاري، إداري، طبي، بلازا)", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1lUAooOP99RrH8mASAav731fKWYaWkkUe/view?usp=sharing", "masterplan_link": "https://drive.google.com/file/d/1XRZlUQU7Chb7FvXJkcB2uCPR2tJH4jBd/view?usp=sharing", "media_link": "https://drive.google.com/drive/folders/1ZltklEl0aC6Yr3ieg5mj23kcLdy9gy3p?usp=sharing", "last_verified": "2026-11-22", "bedrooms_available": "1، 2، 3، 4", "duplex_available": "نعم (Sky Villa و Garden Villa)", "garden_roof_units": "نعم (أرضي بحديقة، تراسات Sky Villa)", "clubhouse": "كلوب هاوس طائر (بالدور العاشر)", "pools": "Sky Pool", "schools_nearby": "", "hospitals_nearby": "دار اليسر", "hotel_services": "", "rental_option": "", "pet_friendly": "", "brochure_ids": ["1lUAooOP99RrH8mASAav731fKWYaWkkUe"], "masterplan_ids": ["1XRZlUQU7Chb7FvXJkcB2uCPR2tJH4jBd"], "media_ids": ["1ZltklEl0aC6Yr3ieg5mj23kcLdy9gy3p"]}, {"project": "Mid Park", "project_name_ar": "ميد بارك", "project_type": "مجمع سكني متكامل", "city": "العبور الجديدة", "district": "الجولدن سكوير", "location_description": "نمرة أولى على محور خط 10 بواجهة لحد 400 متر، ملاصق لجهاز مدينة العبور الجديدة", "main_roads": "محور خط 10، محور بلبيس، الدائري الأوسطي، طريق القاهرة الإسماعيلية الصحراوي، طريق الشباب", "nearby_landmarks": "جهاز مدينة العبور الجديدة", "travel_times": "مصر الجديدة 30 د، التجمع 30 د، مدينة نصر 40 د، التحرير 40 د", "google_maps_link": "https://maps.app.goo.gl/caRZUADsoVceWM1F9", "land_area_feddan": "10.5", "land_area_m2": "44,120", "built_up_pct": "18%", "green_open_pct": "82%", "buildings_count": "12", "floors": "أرضي + 5", "total_units": "312", "unit_types": "غرفة (72)، غرفتين (200)، 3 غرف (88)", "finishing": "نصف تشطيب (محاره وحلوق)", "delivery": "خلال 3 سنوات من تاريخ التعاقد", "construction_status": "نسبة التنفيذ 0%", "consultant": "Azure / م. عمر عقيل (Omar Okail)", "partners": "Vodafone (البنية التحتية الذكية)", "amenities": "سنترال بارك بمسارات مشي وجري ودراجات، ستريب مول على خط 10 بواجهه 400 م على خط 10، كلوب هاوس بحمام سباحة أوليمبي تراك للجري والعجل, كلوب هاوس, ملاعب, امن وحراسه, عمال نظافه, منطقه لالعاب الاطفال", "parking_type": "جراجات تحت الأرض، مفيش عربيات جوه الممرات السكنية", "security_smart": "Smart Gates - Smart Irrigation System - Smart CCTV Systems - Vodafone Triple Play - Internet Fiber Cabels - Lighting Motion Sensers", "usp_1": "82% مساحات خضراء، و98% من الوحدات بفيو مباشر على السنترال بارك", "usp_2": "نمرة أولى على محور خط 10 وملاصق لجهاز المدينة", "usp_3": "جراجات تحت الأرض والممرات السكنية هادية", "usp_4": "أسعار دخول قوية", "brochure_link": "https://drive.google.com/file/d/1wBv7rbOLo4UDJ_aChs8AG1WPUvDzN_HT/view?usp=sharing", "masterplan_link": "https://drive.google.com/file/d/1_ZKZ3mogF9zzVYZS_wS_mZvJ1d_THDXA/view?usp=sharing", "media_link": "https://drive.google.com/drive/folders/1ftRza0jdDy80Lbf-QTbhXqaMXU_VryT0?usp=sharing", "last_verified": "2026-11-22", "bedrooms_available": "1، 2، 3، 4", "duplex_available": "لا", "garden_roof_units": "", "clubhouse": "كلوب هاوس بحمام سباحة أوليمبي", "pools": "حمام سباحة أوليمبي", "schools_nearby": "", "hospitals_nearby": "المدينة", "hotel_services": "", "rental_option": "", "pet_friendly": "", "brochure_ids": ["1wBv7rbOLo4UDJ_aChs8AG1WPUvDzN_HT"], "masterplan_ids": ["1_ZKZ3mogF9zzVYZS_wS_mZvJ1d_THDXA"], "media_ids": ["1ftRza0jdDy80Lbf-QTbhXqaMXU_VryT0"]}, {"project": "Al Ashraaf New Compound", "project_name_ar": "كمبوند الأشراف الجديد", "project_type": "كمبوند سكني · عمارات منخفضة الارتفاع", "city": "العبور", "district": "الحي الرابع", "location_description": "على خط 10 بواجهة 400 م، وأرضه أعلى من الأرض اللي قدامها وخلفها بمتوسط 8 م", "main_roads": "خط 10 (واجهة 400 م)، وشارعين خلفيين 140 م و280 م", "nearby_landmarks": "مسجد الإمام 300 م، بوابة 8 جمعية أحمد عرابي 300 م، كرييتف مول 650 م، نادي سيتي كلوب 800 م، بنزينة وطنية 820 م، مستشفى المدينة 900 م", "hospitals_nearby": "مستشفى المدينة (900 م)", "google_maps_link": "https://maps.app.goo.gl/xqwfvpcwmzReLFfA6", "land_area_feddan": "13", "built_up_pct": "20%", "floors": "أرضي + 5", "construction_status": "قريبًا · لسه متطرحش", "amenities": "كلوب هاوس، حمام سباحة أوليمبي، جيم، منطقة ألعاب أطفال، أمن وحراسة 24 ساعة على البوابات، لاندسكيب ومساحات خضرا، ممرات مشي وجري، سنترال بارك وممشى، طريق دائري داخل سور الكمبوند، جراجات للسكان، منطقة شوي وجلسات خارجية، مول تجاري بواجهة 400 م على خط 10", "parking_type": "جراجات للسكان", "clubhouse": "كلوب هاوس وجيم جنب حمام السباحة", "pools": "حمام سباحة أوليمبي", "security_smart": "أمن وحراسة 24 ساعة على البوابات - Smart Gates - Smart Irrigation System - Smart CCTV Systems - Vodafone Triple Play - Internet Fiber Cabels - Lighting Motion Sensers", "usp_1": "الفيو الأمامي مفتوح تمامًا على خط 10 وجمعية أحمد عرابي: أراضي قصور، أقل أرض فيها 5 فدان، والقصر بيتبني على 10% بس من أرضه", "usp_2": "الفيو الخلفي على الحي الرابع: حي فيلات أقصى ارتفاع فيه أرضي + دورين", "usp_3": "أرض أعلى من اللي قدامها وخلفها بمتوسط 8 م", "usp_4": "عمارات أرضي + 5 بنسبة مباني 20% بس من مساحة الأرض، ومول تجاري بواجهة 400 م على خط 10", "brochure_link": "", "masterplan_link": "", "media_link": "", "eoi": "ممكن دلوقتي تبدي رغبة في الحجز (EOI) بشيك مسترد بقيمة 50 ألف جنيه.", "card_sub": "الحي الرابع - العبور", "soon": true, "brochure_ids": [], "masterplan_ids": [], "media_ids": []}], "commercial": [{"project": "Quest Mall", "project_name_ar": "كويست مول", "project_type": "مول  ترفيهي تجاري وإداري وطبي", "city": "العبور", "district": "الحي الترفيهي", "location_description": "قلب مدينة العبور، يطل على محور العبور الرئيسي  مع تقاطع شارع ام المصريين (الشهير بشارع دار مصر)", "main_roads": "محور العبور،   مع تقاطع شارع ام المصريين (الشهير بشارع دار مصر)", "nearby_landmarks": "كارفور 2, لولو ماركت، نادي العبور، مستشفى دار اليسر, Uni Mall", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/cnzCpeQ5L1pqbRFE9", "land_area_feddan": "8", "land_area_m2": "33,600", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي + 3 أدوار · تجاري، إداري، طبي", "total_units": "", "unit_types": "Administrative، Bank، Clinic، F&B، Jewelry، Pharmacy، Retail، Tech، Textile", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "3 سنوات من التعاقد", "construction_status": "نسبة التنفيذ 10%", "consultant": "Yasser Al Beltagy Architects (YBA)", "partners": "E&", "amenities": "أكبر بلازا في العبور (أكتر من 16,000 م²)، أول سوق للذهب، أول سوق للتكنولوجيا، أول سوق للأقمشة والمفروشات، Open Air Skating، Kids Area وSitting Area، مطاعم وكافيهات، خدمات ترفيهية, مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول ترفيهي خدمي بواجهه على الطريق 260 م", "usp_2": "اول منطقه على التزحلق على الجليد على مساحة 700 متر مربع", "usp_3": "الاستاعنه بالواح الطاقه الشمسية فوق روف المول لتغذيه الكهرباء للطرقات والمصاعد والكاميرات وكل الخدمات التي تقدم على المشاع (وليس للوحدات نفسها)", "usp_4": "غرفه اجتماعات بمركز طباعه بالدور الاداري ومركز تحاليل ومركز اشعه بالدور الطبي", "brochure_link": "https://drive.google.com/file/d/1ER7P_Wk8vEVxNmuX68aKgZgsCBCkt1xn/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/12uu2twtOL2U35AVtzKm74qb7QhcTYVi6", "last_verified": "2026-11-22", "activities_allowed": "Administrative، Bank، Clinic، F&B، Jewelry، Pharmacy، Retail، Tech، Textile", "catchment": "سكان Quest Towers والحي الترفيهي والحي التاسع والحي الاول والحي الخامس والحي السادس", "operating_now": "", "brochure_ids": ["1ER7P_Wk8vEVxNmuX68aKgZgsCBCkt1xn"], "masterplan_ids": [], "media_ids": ["12uu2twtOL2U35AVtzKm74qb7QhcTYVi6"]}, {"project": "Sakan Misr 2", "project_name_ar": "سكن مصر 2", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "سكن مصر", "location_description": "واجهة 100 م على شارع التسعين الرئيسي بالعبور الجديدة، بين سكن مصر أ وب وأمام بيت وطن، وسط أعلى ترافيك", "main_roads": "شارع التسعين", "nearby_landmarks": "سكن مصر أ, سكن مصر ب, بيت الوطن, مدرسه جرين الدوليه, مدرسة ايليت الدوليه, مول سكن مصر 1", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/KyA2fSpBUPCgMEjy9", "land_area_feddan": "2.6", "land_area_m2": "10,500", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي وأول ريتيل، ثاني إداري، ثالث طبي · إجمالي المباني 10,500 م²", "total_units": "", "unit_types": "Admin، Commercial", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "3 سنوات من التعاقد", "construction_status": "نسبة التنفيذ 0%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1-AK1xhyO3Gk0q835YNiozmupHuwQQYKx/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/17t-5ZTAQxt3SWSIkmXzZQRnn0cy1Gt6R", "last_verified": "", "activities_allowed": "Admin، Commercial", "catchment": "سكن مصر وبيت الوطن وحي الكرامه", "operating_now": "", "brochure_ids": ["1-AK1xhyO3Gk0q835YNiozmupHuwQQYKx"], "masterplan_ids": [], "media_ids": ["17t-5ZTAQxt3SWSIkmXzZQRnn0cy1Gt6R"]}, {"project": "Serenity Walk Mall", "project_name_ar": "سيرينيتي ووك", "project_type": "ستريب مول ترفيهي تجاري وإداري وطبي", "city": "العبور", "district": "قلب الحي الخامس", "location_description": "ستريب مول داخل كمبوند Serenity بالعبور، يطل على مساحة خضراء كبيرة", "main_roads": "تقاطع شارع د سميره موسى مع شارع د يحيى المشد", "nearby_landmarks": "مستشفى فريد حبيب", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/g6bUJNehmCFCjM9X7", "land_area_feddan": "1.8", "land_area_m2": "7,100", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي + أول + ثاني (ريتيل، طبي، إداري)", "total_units": "", "unit_types": "Admin، Commercial", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "3 سنوات من التعاقد", "construction_status": "نسبة التنفيذ 60%", "consultant": "Devcon", "partners": "Vodafone Home", "amenities": "ممرات مفتوحة ومساحات خضراء وحركة منظمة وسهولة وصول, مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول ترفيهي خدمي", "usp_2": "اكبر واضخم براندات المطاعم والكافيهات العالمية", "usp_3": "بعض المحلات Double Height, بأرتفاع سقف يصل الى 8 متر", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1RZVog9BPze7eHmy8fcfDH5iUhcmf6usN/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1b6RoacyDCaFCAFaqcXM_fUvhFYgRLseJ", "last_verified": "2026-11-22", "activities_allowed": "Admin، Commercial", "catchment": "سكان Serenity والحي الخامس والحي السادس", "operating_now": "", "brochure_ids": ["1RZVog9BPze7eHmy8fcfDH5iUhcmf6usN"], "masterplan_ids": [], "media_ids": ["1b6RoacyDCaFCAFaqcXM_fUvhFYgRLseJ"]}, {"project": "JAZB Mall", "project_name_ar": "جذب مول", "project_type": "مول ترفيهي تجاري وإداري و طبي", "city": "العبور الجديدة", "district": "شارع السبعين", "location_description": "أول مدينة تجارية ترفيهية بقلب العبور الجديدة؛بين بيت الوطن وسكن مصر، أمام مول المجد وقبل مول الكرامة", "main_roads": "تقاطع شارع السبعين مع شارع التسعين", "nearby_landmarks": "مدارس كيان الدولية، نادي حي الكرامة، محطة وقود", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/BVyabs72YSBfpxVn6", "land_area_feddan": "1.6", "land_area_m2": "6,570", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي 81 ريتيل · أول 89 ريتيل · ثاني 73 إداري · ثالث 73 طبي", "total_units": "316", "unit_types": "Admin، Bank، Retail", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "3 سنوات من التعاقد", "construction_status": "نسبة التنفيذ 0%", "consultant": "Devcon", "partners": "", "amenities": "مطعم روف توب، منطقة أطفال، أركيد، سينما صيفي، ملاعب بادل, مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "أول وجهة ترفيهية متكاملة في العبور الجديدة (مطعم روف توب، سينما صيفي، ملاعب بادل)", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1XMhXtd5rqZww9H6uYndxJNaOrFHpAGnR/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1P2I1Z59HvRvY5bqJMEuxoCwMqVonBgEj", "last_verified": "", "activities_allowed": "Admin، Bank، Retail", "catchment": "حي الحرية وحي المجد وسكن مصر وحي الكرامه وبيت الوطن", "operating_now": "", "brochure_ids": ["1XMhXtd5rqZww9H6uYndxJNaOrFHpAGnR"], "masterplan_ids": [], "media_ids": ["1P2I1Z59HvRvY5bqJMEuxoCwMqVonBgEj"]}, {"project": "Rakan", "project_name_ar": "راكان", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "شارع السبعين", "location_description": "حي الفيلات بالعبور الجديدة،ة بجوار مدرسة كيان الدولية وبنزينة ومسجد، يطل على المحور الرئيسي الفاصل بين الكرامة والحرية (عرض 120 م) وناصية على شارع 35 م وشارع خلفي 35 م", "main_roads": "شارع السبعين", "nearby_landmarks": "مدارس كيان الدولية، مدرسة كيان الدوليه، نادي حي الكرامة، محطة وقود", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/vDVZcPwdehDrbTQz7", "land_area_feddan": "1.2", "land_area_m2": "4,900", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "3 أدوار · محلات من 29 إلى 59 م² · مكاتب وعيادات من 19 م²", "total_units": "", "unit_types": "Administrative، Medical", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 70%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "باكينج خدمي بمستوى الشارع + جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1VXdKMsjqJHx67P2Uq8gLA7ULEl62wtOu/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1HZr_GzFv-_OACp-FFP2x0NMuB2zPhpJs", "last_verified": "", "activities_allowed": "Administrative، Medical", "catchment": "حي الحرية وحي المجد وسكن مصر وحي الكرامه وبيت الوطن", "operating_now": "", "spaces": "محلات من 29 إلى 59 م² · مكاتب وعيادات من 19 م²", "brochure_ids": ["1VXdKMsjqJHx67P2Uq8gLA7ULEl62wtOu"], "masterplan_ids": [], "media_ids": ["1HZr_GzFv-_OACp-FFP2x0NMuB2zPhpJs"]}, {"project": "Icon Mall", "project_name_ar": "أيكون مول", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "العبور 3", "location_description": "في منطقة الخدمات المركزية للحيين ال 13 و 14 في قلب العبور 3", "main_roads": "بين الياقوت و الماسة و الفيروز العبور 3", "nearby_landmarks": "جهاز مدينة العبور الجديدة، مكتب الشهر العقاري، مدرسة ألفا للغات، نادي سيتي كلوب , مستشفى المدينة", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/mSycztmaXnaUNVqaA", "land_area_feddan": "0.5", "land_area_m2": "2,000", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي وأول ريتيل، ثاني إداري، ثالث طبي · 33/20/20/20 وحدة · متوسط المساحة 33/49/52/52 م²", "total_units": "93", "unit_types": "Office، Retail", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 10%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1GuBk3a-FFH3-fM8OFNZobH5B29nWjEKq/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1eGrFit-qAILSi9-r7I8IbxdDHqtZExWX", "last_verified": "", "activities_allowed": "Office، Retail", "catchment": "حي الماسه وحي الفيروز وحي الياقوت وحي اللؤلؤه وجربن فالي", "operating_now": "", "brochure_ids": ["1GuBk3a-FFH3-fM8OFNZobH5B29nWjEKq"], "masterplan_ids": [], "media_ids": ["1eGrFit-qAILSi9-r7I8IbxdDHqtZExWX"]}, {"project": "NXT", "project_name_ar": "NXT", "project_type": "مول خدمي تجاري وإداري و طبي", "city": "العبور", "district": "امتداد خط 10", "location_description": "مباشرة أمام جهاز مدينة العبور الجديدة وعلى خط 10، المول على 4 نواصي", "main_roads": "خط 10 (عرض 100 م)، شارع رئيسي على الحي الثامن (50 م)، شارع جانبي 14 م، ممر جانبي 8 م، محور بلبيس", "nearby_landmarks": "جهاز مدينة العبور الجديدة، مكتب الشهر العقاري، مدرسة ألفا للغات، نادي سيتي كلوب, مستشفى المدينة", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/3KWDCvXWFZ7coct29", "land_area_feddan": "1.1", "land_area_m2": "4,600", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي + 3 أدوار متكررة · أرضي 27–84 م² · أول 32–100 م² · ثاني وثالث 55–166 م²", "total_units": "", "unit_types": "Administrative، Commercial، Pharmacy", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 80%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "باكينج خدمي بمستوى الشارع + جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1tlYobAqZNiCJFLrNvZaF2CP6Q_y0yalB/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1LdW_c97VYP-6ISJw7q1rAuKFiqtGdI4A", "last_verified": "", "activities_allowed": "Administrative، Commercial، Pharmacy", "catchment": "بيت الوطن والحي الثامن (العبور)", "operating_now": "", "brochure_ids": ["1tlYobAqZNiCJFLrNvZaF2CP6Q_y0yalB"], "masterplan_ids": [], "media_ids": ["1LdW_c97VYP-6ISJw7q1rAuKFiqtGdI4A"]}, {"project": "El hurriyah 3", "project_name_ar": "الحرية 3", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "منطقه خدمات حي الحرية", "location_description": "بقلب حي الحرية", "main_roads": "وسط حي الحرية", "nearby_landmarks": "مول الحرية 1 ومول الحرية 2, العزبي", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/KAETUTDWLaCBp2TW6", "land_area_feddan": "0.25", "land_area_m2": "1,000", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "", "total_units": "", "unit_types": "Administrative", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 50%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/173xFs18A3-dDZeya3uDr4hRmpvBB2qIB", "last_verified": "", "activities_allowed": "Administrative", "catchment": "حي الحرية", "operating_now": "", "brochure_ids": [], "masterplan_ids": [], "media_ids": ["173xFs18A3-dDZeya3uDr4hRmpvBB2qIB"]}, {"project": "STEP", "project_name_ar": "ستيب", "project_type": "مول خدمي تجاري وإداري و طبي", "city": "العبور الجديدة", "district": "منطقه خدمات بين الوطن", "location_description": "مباشرة أمام جهاز مدينة العبور الجديدة وعلى خط 10، امام بوابه جهاز مدينة العبور الجديدة", "main_roads": "الحي الترفيهي للعبور الجديدة على خط 10", "nearby_landmarks": "جهاز مدينة العبور الجديدة، مكتب الشهر العقاري، مدرسة ألفا للغات، نادي سيتي كلوب, مستشفى المدينة", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/a23HpPhv3jhJPVH19", "land_area_feddan": "0.5", "land_area_m2": "2,097", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "أرضي + 3 أدوار · أرضي 14–39 م² · أول 29–75 م² · ثاني وثالث 50–88 م²", "total_units": "", "unit_types": "Administrative، Commercial", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 40%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الأرض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/1-OovDP_fkWe5QjOUQ86h7ACLnbs2mREs/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1LHk2OG6HGWc0yELPnXzgIyF0L5dy-g8X", "last_verified": "", "activities_allowed": "Administrative، Commercial", "catchment": "بيت الوطن والحي الثامن (العبور)", "operating_now": "", "spaces": "أرضي من 14 إلى 39 م² · أول من 29 إلى 75 م² · ثاني وثالث من 50 إلى 88 م²", "brochure_ids": ["1-OovDP_fkWe5QjOUQ86h7ACLnbs2mREs"], "masterplan_ids": [], "media_ids": ["1LHk2OG6HGWc0yELPnXzgIyF0L5dy-g8X"]}, {"project": "El Magd 2", "project_name_ar": "المجد 2", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "منطقه خدمات حي المجد", "location_description": "ثاني نمره من شارع السبعين ويخدم على حي المجد والحرية", "main_roads": "الشارع الفاصل بين حي الحرية وحي المجد", "nearby_landmarks": "مول المجد 1, الفا لاب", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/4bxksizZFKeDR4QS7", "land_area_feddan": "0.75", "land_area_m2": "3,000", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "", "total_units": "", "unit_types": "Administrative، Commercial، Medical", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 95%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/17Okekt8Z6siMk7cP5d6OgGH8YiDKCpbU", "last_verified": "", "activities_allowed": "Administrative، Commercial، Medical", "catchment": "حي الحرية وحي المجد وسكن مصر وحي الكرامه وبيت الوطن", "operating_now": "", "brochure_ids": [], "masterplan_ids": [], "media_ids": ["17Okekt8Z6siMk7cP5d6OgGH8YiDKCpbU"]}, {"project": "El Magd", "project_name_ar": "المجد 1", "project_type": "مول خدمي تجاري", "city": "العبور الجديدة", "district": "منطقه خدمات حي المجد", "location_description": "بمنطقه الخدمات على شارع السبعين الرئيسي بالمنطقه الفاصله بين حي المجد وحي الحرية", "main_roads": "شارع السبعين", "nearby_landmarks": "مول المجد 2, الفا لاب", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/wbPAmoPWpTBPAiNp9", "land_area_feddan": "0.6", "land_area_m2": "2,500", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "", "total_units": "", "unit_types": "Commercial", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 100%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1bWrbdnRd9W6-iOn92FrVUPafJ64VYL9c", "last_verified": "", "activities_allowed": "Commercial", "catchment": "حي الحرية وحي المجد وسكن مصر وحي الكرامه وبيت الوطن", "operating_now": "", "brochure_ids": [], "masterplan_ids": [], "media_ids": ["1bWrbdnRd9W6-iOn92FrVUPafJ64VYL9c"]}, {"project": "El hurriyah 2", "project_name_ar": "الحرية 2", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "منطقه خدمات حي الحرية", "location_description": "بقلب حي الحرية", "main_roads": "وسط حي الحرية", "nearby_landmarks": "مول الحرية 1 ومول الحرية 3, العزبي", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/yRmeWnzDHRaqGzyBA", "land_area_feddan": "0.25", "land_area_m2": "1,000", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "", "total_units": "", "unit_types": "Administrative - Medical، Commercial", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 100%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "https://drive.google.com/file/d/15PqT_C8fxs-QMYAtca4L5eRUhw-5kDZU/view", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1VWWnREpge9RelqpF1AIYSRkCvHaOY-FS", "last_verified": "", "activities_allowed": "Administrative - Medical، Commercial", "catchment": "حي الحرية", "operating_now": "", "brochure_ids": ["15PqT_C8fxs-QMYAtca4L5eRUhw-5kDZU"], "masterplan_ids": [], "media_ids": ["1VWWnREpge9RelqpF1AIYSRkCvHaOY-FS"]}, {"project": "El Hayah", "project_name_ar": "الحياة", "project_type": "مول خدمي تجاري وإداري وطبي", "city": "العبور الجديدة", "district": "منطقه خدمات حي المجد", "location_description": "بقلب حي المجد", "main_roads": "وسط حي المجد", "nearby_landmarks": "محطه وقود بترومين العبور الجديدة", "travel_times": "", "google_maps_link": "https://maps.app.goo.gl/DLE5yEh59ixwv9tB9", "land_area_feddan": "0.25", "land_area_m2": "1,000", "built_up_pct": "40%", "green_open_pct": "", "buildings_count": "1", "floors": "", "total_units": "", "unit_types": "Administrative", "finishing": "رخام للممرات والسلالم، واجهات كلادينج، أبواب سكوريت للمحلات، فتحات وصرف للتكييفات, لكن جميع الوحدات (تجاري واداري وطبي) تسليم طوب احمر", "delivery": "سنتين من التعاقد", "construction_status": "نسبة التنفيذ 100%", "consultant": "Devcon", "partners": "", "amenities": "مصاعد ,كاميرات مراقبه ,دورات مياه في كل دور", "parking_type": "جراج تحت الارض", "security_smart": "دفاع مدني للمول بالكامل، كاميرات مراقبة، أمن وحراسة، مصاعد", "usp_1": "مول خدمي", "usp_2": "", "usp_3": "", "usp_4": "", "brochure_link": "", "masterplan_link": "", "media_link": "https://drive.google.com/drive/folders/1uhhbC2-aIAEhHF78VmlC9iRG5AgnP9mo", "last_verified": "", "activities_allowed": "Administrative", "catchment": "حي المجد", "operating_now": "", "brochure_ids": [], "masterplan_ids": [], "media_ids": ["1uhhbC2-aIAEhHF78VmlC9iRG5AgnP9mo"]}], "geo": {"Reveal": [30.2225833, 31.4588333], "Serenity": [30.220999, 31.472181], "NOA": [30.231226, 31.483127], "Quest Towers": [30.22645, 31.455498], "Mid Park": [30.269179, 31.493249], "Quest Mall": [30.2254625, 31.4566719], "Sakan Misr 2": [30.2660625, 31.5269375], "Serenity Walk Mall": [30.221116, 31.471812], "JAZB Mall": [30.2693925, 31.5150996], "Rakan": [30.270424, 31.518069], "Icon Mall": [30.2704422, 31.5614113], "NXT": [30.2701667, 31.4893056], "El hurriyah 3": [30.271968, 31.510774], "STEP": [30.2704234, 31.4933902], "El Magd 2": [30.2726599, 31.5173081], "El Magd": [30.272042, 31.516579], "El hurriyah 2": [30.2726323, 31.5108518], "El Hayah": [30.276252, 31.521005], "Al Ashraaf New Compound": [30.247647, 31.505723]}, "comm_hero": {"Quest Mall": "comm-quest-mall.jpg", "Sakan Misr 2": "comm-sakan-misr-2.jpg", "Serenity Walk Mall": "comm-serenity-walk-mall.jpg", "JAZB Mall": "comm-jazb-mall.jpg", "Rakan": "comm-rakan.jpg", "Icon Mall": "comm-icon-mall.jpg", "NXT": "comm-nxt.jpg", "El hurriyah 3": "comm-el-hurriyah-3.jpg", "STEP": "comm-step.jpg", "El Magd 2": "comm-el-magd-2.jpg", "El Magd": "comm-el-magd.jpg", "El hurriyah 2": "comm-el-hurriyah-2.jpg", "El Hayah": "comm-el-hayah.jpg"}, "comm_plans": {"Quest Mall": {"GR": "cfp-quest-mall-gr", "1st": "cfp-quest-mall-1st", "2nd": "cfp-quest-mall-2nd", "3rd": "cfp-quest-mall-3rd"}, "Sakan Misr 2": {"GR": "cfp-sakan-misr-2-gr", "1st": "cfp-sakan-misr-2-1st", "2nd": "cfp-sakan-misr-2-2nd"}, "Serenity Walk Mall": {"GR": "cfp-serenity-walk-mall-gr", "1st": "cfp-serenity-walk-mall-1st", "2nd": "cfp-serenity-walk-mall-2nd"}, "JAZB Mall": {"GR": "cfp-jazb-mall-gr", "1st": "cfp-jazb-mall-1st", "2nd": "cfp-jazb-mall-2nd"}, "Rakan": {"2nd": "cfp-rakan-2nd", "3rd": "cfp-rakan-3rd"}, "Icon Mall": {"GR": "cfp-icon-mall-gr", "1st": "cfp-icon-mall-1st", "2nd": "cfp-icon-mall-2nd", "3rd": "cfp-icon-mall-3rd"}, "NXT": {"GR": "cfp-nxt-gr", "1st": "cfp-nxt-1st", "3rd": "cfp-nxt-3rd"}, "El hurriyah 3": {"2nd": "cfp-el-hurriyah-3-2nd", "3rd": "cfp-el-hurriyah-3-3rd"}, "STEP": {"GR": "cfp-step-gr", "1st": "cfp-step-1st", "3rd": "cfp-step-3rd"}, "El Magd 2": {"GR": "cfp-el-magd-2-gr", "1st": "cfp-el-magd-2-1st", "2nd": "cfp-el-magd-2-2nd"}, "El Magd": {"GR": "cfp-el-magd-gr"}, "El hurriyah 2": {"GR": "cfp-el-hurriyah-2-gr", "2nd": "cfp-el-hurriyah-2-2nd"}, "El Hayah": {"2nd": "cfp-el-hayah-2nd", "3rd": "cfp-el-hayah-3rd"}}, "partners": [["moharram|bakhoum|محرم", "https://share.google/mREDjvQAOZouQf0N5"], ["\\byba\\b|yasser al beltagy", "https://share.google/x4o8kWYRrfgr1PR8O"], ["pinnacle", "https://share.google/olK10QEpStbeiNjiq"], ["\\bola\\b", "https://share.google/XxhqgaSCrSQyqssxK"], ["total", "https://share.google/s5iaItHkv3NtqWBbe"], ["e&", "https://share.google/SDxSINsbkMI8uhfws"], ["vodafone", "https://share.google/yEgg3kDJenk11NUHw"], ["holiday inn|\\bihg\\b", "https://share.google/7npIwzT46XMW6EeAD"], ["\\bjara\\b", "https://www.jaraconsultancy.com/"], ["\\bldp\\b", "https://share.google/qpYKCvOoSrmt7OAzY"], ["birdnest", "https://share.google/3KqTHq65os7JWmUHB"]], "calc": [{"key": "Reveal", "name": "ريفيل", "seg": "سكني", "plans": [[15.0, 0.0, 0, 3], [20.0, 0.0, 0, 4], [25.0, 1.32, 6, 5], [35.0, 2.39, 6, 6], [50.0, 0.0, 0, 1]], "types": [{"label": "غرفة", "units": [{"code": "RV-NB02-502", "type": "Apartment", "floor": "5th", "area": 47.0, "out": 0.0, "net": 1616600, "parking": 250000, "total": 1866600, "maint": 129327, "m2": 34396, "plan": "1QhDSRZ7cxe1DMcVLsJuZsTz-fNUpH9o7", "plan_link": "https://drive.google.com/file/d/1QhDSRZ7cxe1DMcVLsJuZsTz-fNUpH9o7/view", "pp": false}]}, {"label": "غرفتين", "units": [{"code": "RV-NB02-501", "type": "Apartment", "floor": "5th", "area": 125.0, "out": 0.0, "net": 4104000, "parking": 250000, "total": 4354000, "maint": 328321, "m2": 32832, "plan": "13ohAz9CpXb_lW4exGKYQhh1gABqRlHAC", "plan_link": "https://drive.google.com/file/d/13ohAz9CpXb_lW4exGKYQhh1gABqRlHAC/view", "pp": false}]}, {"label": "3 غرف", "units": [{"code": "RV-NB01-501", "type": "Apartment", "floor": "5th", "area": 159.0, "out": 0.0, "net": 5819400, "parking": 250000, "total": 6069400, "maint": 465552, "m2": 36600, "plan": "1NoVu4Egn4vXru5mj5tTmO1YcNSZbFB98", "plan_link": "https://drive.google.com/file/d/1NoVu4Egn4vXru5mj5tTmO1YcNSZbFB98/view", "pp": false}]}, {"label": "Apartment", "units": [{"code": "RV-EB01-501", "type": "Apartment", "floor": "5th", "area": 159.0, "out": 0.0, "net": 4727200, "parking": 250000, "total": 4977200, "maint": 0, "m2": 29731, "plan": "1NoVu4Egn4vXru5mj5tTmO1YcNSZbFB98", "plan_link": "https://drive.google.com/file/d/1NoVu4Egn4vXru5mj5tTmO1YcNSZbFB98/view", "pp": false}]}]}, {"key": "Serenity", "name": "سيرينيتي", "seg": "سكني", "plans": [[15.0, 0.0, 0, 3], [20.0, 0.0, 0, 4], [25.0, 1.32, 6, 5], [35.0, 2.39, 6, 6], [50.0, 0.0, 0, 1]], "types": [{"label": "غرفة", "units": [{"code": "SR-SB07-504", "type": "Apartment", "floor": "5th", "area": 70.0, "out": 0.0, "net": 1855000, "parking": 250000, "total": 2105000, "maint": 148400, "m2": 26500, "plan": "1R0srNm3z4LlrR-r48J2Wb96LjiaQlIOB", "plan_link": "https://drive.google.com/file/d/1R0srNm3z4LlrR-r48J2Wb96LjiaQlIOB/view", "pp": false}]}, {"label": "غرفتين", "units": [{"code": "SR-SB07-G01", "type": "Apartment", "floor": "GR", "area": 147.0, "out": 64.0, "net": 5336800, "parking": 250000, "total": 5586800, "maint": 488908, "m2": 36305, "plan": "1fzWpgloqZESZSp1etospIGxMuTi283H0", "plan_link": "https://drive.google.com/file/d/1fzWpgloqZESZSp1etospIGxMuTi283H0/view", "pp": false}]}, {"label": "3 غرف", "units": [{"code": "SR-NB07-501", "type": "Apartment", "floor": "5th", "area": 160.0, "out": 0.0, "net": 5370400, "parking": 250000, "total": 5620400, "maint": 452241, "m2": 33565, "plan": "13cy0ci_2uFqVn6b0rysx4wJ5-G_y9xOZ", "plan_link": "https://drive.google.com/file/d/13cy0ci_2uFqVn6b0rysx4wJ5-G_y9xOZ/view", "pp": false}]}, {"label": "Apartment", "units": [{"code": "SR-SB04-202", "type": "Apartment", "floor": "2nd", "area": 160.0, "out": 0.0, "net": 4694300, "parking": 250000, "total": 4944300, "maint": 0, "m2": 29339, "plan": "13cy0ci_2uFqVn6b0rysx4wJ5-G_y9xOZ", "plan_link": "https://drive.google.com/file/d/13cy0ci_2uFqVn6b0rysx4wJ5-G_y9xOZ/view", "pp": false}]}]}, {"key": "NOA", "name": "نوا", "seg": "سكني", "plans": [[0.0, 0.0, 0, 5], [10.0, 0.0, 0, 6], [20.0, 0.0, 0, 7], [50.0, 0.0, 0, 1]], "types": [{"label": "Float-Studio", "units": [{"code": "NOA-LAK-FS028", "type": "Float-Studio", "floor": "", "area": 109.0, "out": 0.0, "net": 3970400, "parking": 250000, "total": 4220400, "maint": 417930, "m2": 36426, "plan": "1IjGtNGTT4Q7ZD8tx5l-2B3sJL7LNi3pq", "plan_link": "https://drive.google.com/file/d/1IjGtNGTT4Q7ZD8tx5l-2B3sJL7LNi3pq/view", "pp": true}]}, {"label": "Twin Villa", "units": [{"code": "NOA-LAK-TV020", "type": "Twin Villa", "floor": "", "area": 220.0, "out": 94.0, "net": 8687000, "parking": 250000, "total": 8937000, "maint": 914410, "m2": 39486, "plan": "1wzbePT47X7yd3lLEETWs4_YCRERdx1MN", "plan_link": "https://drive.google.com/file/d/1wzbePT47X7yd3lLEETWs4_YCRERdx1MN/view", "pp": true}]}, {"label": "View-Villa", "units": [{"code": "NOA-LAK-VV027", "type": "View-Villa", "floor": "", "area": 253.0, "out": 60.0, "net": 9040200, "parking": 250000, "total": 9290200, "maint": 951590, "m2": 35732, "plan": "1lcUxmWtFeyWR9m_X4Z78YAvTi7Kvh2Yx", "plan_link": "https://drive.google.com/file/d/1lcUxmWtFeyWR9m_X4Z78YAvTi7Kvh2Yx/view", "pp": true}]}, {"label": "Villa A", "units": [{"code": "NOA-LAK-AV035", "type": "Villa A", "floor": "", "area": 230.0, "out": 48.0, "net": 12288700, "parking": 0, "total": 12288700, "maint": 1293550, "m2": 53429, "plan": "1MsnD93jPXedahaGHsvTi1desyjcbDqkq", "plan_link": "https://drive.google.com/file/d/1MsnD93jPXedahaGHsvTi1desyjcbDqkq/view", "pp": true}]}]}, {"key": "Quest Towers", "name": "كويست تاورز", "seg": "سكني", "plans": [[7.5, 7.5, 3, 4], [10.0, 10.0, 3, 5], [12.5, 12.5, 3, 6], [17.5, 17.5, 3, 7], [50.0, 0.0, 0, 1]], "types": [{"label": "غرفة", "units": [{"code": "OB-QT1-0701", "type": "Typical", "floor": "7th", "area": 57.0, "out": 0.0, "net": 3062600, "parking": 250000, "total": 3312600, "maint": 257904, "m2": 53730, "plan": "1zQ8To62hccIOU88G14ZeU_36PGzVxKSj", "plan_link": "https://drive.google.com/file/d/1zQ8To62hccIOU88G14ZeU_36PGzVxKSj/view", "pp": false}]}, {"label": "غرفتين", "units": [{"code": "OB-QT1-0104", "type": "Typical", "floor": "1st", "area": 131.0, "out": 0.0, "net": 4529400, "parking": 250000, "total": 4779400, "maint": 381416, "m2": 34576, "plan": "1RfTYWscDkYwsVHdaalSv8CzmupLvWQWq", "plan_link": "https://drive.google.com/file/d/1RfTYWscDkYwsVHdaalSv8CzmupLvWQWq/view", "pp": false}]}, {"label": "3 غرف", "units": [{"code": "OB-QT1-0102", "type": "Typical", "floor": "1st", "area": 165.0, "out": 0.0, "net": 5704900, "parking": 250000, "total": 5954900, "maint": 480416, "m2": 34575, "plan": "1M0SrtQrvKyDCLHhNPm87g0caSR1v80fD", "plan_link": "https://drive.google.com/file/d/1M0SrtQrvKyDCLHhNPm87g0caSR1v80fD/view", "pp": false}]}, {"label": "3 غرف (Sky Villa)", "units": [{"code": "OB-QT1-1105", "type": "Sky Villa", "floor": "11th", "area": 261.0, "out": 34.0, "net": 17754200, "parking": 250000, "total": 18004200, "maint": 1584768, "m2": 68024, "plan": "1CJxWYxO2R4aSmL37ZOmkvEk1ZRXBjLP-", "plan_link": "https://drive.google.com/file/d/1CJxWYxO2R4aSmL37ZOmkvEk1ZRXBjLP-/view", "pp": false}]}, {"label": "4 غرف (Sky Villa)", "units": [{"code": "OB-QT1-1102", "type": "Sky Villa", "floor": "11th", "area": 329.0, "out": 164.0, "net": 24176500, "parking": 250000, "total": 24426500, "maint": 2378888, "m2": 73485, "plan": "1B58UzloDen-oMKPcMI9aubOnnVeBe1AB", "plan_link": "https://drive.google.com/file/d/1B58UzloDen-oMKPcMI9aubOnnVeBe1AB/view", "pp": false}]}]}, {"key": "Mid Park", "name": "ميد بارك", "seg": "سكني", "plans": [[5.0, 5.0, 3, 5], [7.5, 7.5, 3, 6], [10.0, 10.0, 3, 7]], "types": [{"label": "غرفتين", "units": [{"code": "MP-EB05-504", "type": "Apartment", "floor": "5th", "area": 117.0, "out": 0.0, "net": 2792500, "parking": 250000, "total": 3042500, "maint": 0, "m2": 23868, "plan": "141JuekWLhHP-jnfA_BrN3djxJz1_5sSg", "plan_link": "https://drive.google.com/file/d/141JuekWLhHP-jnfA_BrN3djxJz1_5sSg/view", "pp": true}]}, {"label": "3 غرف", "units": [{"code": "MP-EB04-G02", "type": "Apartment", "floor": "GR", "area": 134.0, "out": 0.0, "net": 4532400, "parking": 250000, "total": 4782400, "maint": 0, "m2": 33824, "plan": "16C6x7Qn2PT7eq6yTH-1YjROm9UvuPgk6", "plan_link": "https://drive.google.com/file/d/16C6x7Qn2PT7eq6yTH-1YjROm9UvuPgk6/view", "pp": true}]}, {"label": "4 غرف", "units": [{"code": "MP-WB01-504", "type": "Apartment", "floor": "5th", "area": 180.0, "out": 0.0, "net": 4323400, "parking": 250000, "total": 4573400, "maint": 0, "m2": 24019, "plan": "1BcfzojMxdT15zBFdDY6QGzStv6WY8yK_", "plan_link": "https://drive.google.com/file/d/1BcfzojMxdT15zBFdDY6QGzStv6WY8yK_/view", "pp": true}]}]}, {"key": "Quest Mall", "name": "كويست مول", "seg": "تجاري", "plans": [[20.0, 0.0, 0, 4], [25.0, 0.0, 0, 5], [50.0, 0.0, 0, 1]], "types": [{"label": "ريتيل أرضي", "units": [{"code": "OB-QST-G123", "type": "Retail", "floor": "GR", "area": 38.0, "out": 0.0, "net": 8200400, "parking": 0, "total": 8200400, "maint": 664240, "m2": 215800, "plan": "", "plan_link": "", "pp": true}]}, {"label": "ريتيل أول", "units": [{"code": "OB-QST-F181", "type": "Retail", "floor": "1st", "area": 26.0, "out": 0.0, "net": 2432800, "parking": 0, "total": 2432800, "maint": 287040, "m2": 93569, "plan": "", "plan_link": "", "pp": true}]}, {"label": "مطاعم وكافيهات أرضي", "units": [{"code": "OB-QST-G082", "type": "F&B", "floor": "GR", "area": 38.0, "out": 0.0, "net": 7454900, "parking": 0, "total": 7454900, "maint": 664240, "m2": 196182, "plan": "", "plan_link": "", "pp": true}]}, {"label": "مطاعم وكافيهات أول", "units": [{"code": "OB-QST-F180", "type": "F&B", "floor": "1st", "area": 26.0, "out": 0.0, "net": 2432800, "parking": 0, "total": 2432800, "maint": 287040, "m2": 93569, "plan": "", "plan_link": "", "pp": true}]}, {"label": "بنك أرضي", "units": [{"code": "OB-QST-G001", "type": "Bank", "floor": "GR", "area": 98.0, "out": 0.0, "net": 25745900, "parking": 0, "total": 25745900, "maint": 2085440, "m2": 262713, "plan": "", "plan_link": "", "pp": true}]}, {"label": "صيدلية أرضي", "units": [{"code": "OB-QST-G154", "type": "Pharmacy", "floor": "GR", "area": 75.0, "out": 0.0, "net": 22500000, "parking": 0, "total": 22500000, "maint": 1800000, "m2": 300000, "plan": "", "plan_link": "", "pp": true}]}, {"label": "عيادات تالت", "units": [{"code": "OB-QST-T025", "type": "Clinic", "floor": "3rd", "area": 73.0, "out": 0.0, "net": 4518400, "parking": 0, "total": 4518400, "maint": 402960, "m2": 61896, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تاني", "units": [{"code": "OB-QST-S042", "type": "Administrative", "floor": "2nd", "area": 72.0, "out": 0.0, "net": 3875300, "parking": 0, "total": 3875300, "maint": 345600, "m2": 53824, "plan": "", "plan_link": "", "pp": true}]}, {"label": "دهب ومجوهرات أول", "units": [{"code": "OB-QST-F001", "type": "Jewelry", "floor": "1st", "area": 134.0, "out": 0.0, "net": 19168600, "parking": 0, "total": 19168600, "maint": 1800960, "m2": 143049, "plan": "", "plan_link": "", "pp": true}]}, {"label": "ملابس أول", "units": [{"code": "OB-QST-F057", "type": "Textile", "floor": "1st", "area": 106.0, "out": 0.0, "net": 15163200, "parking": 0, "total": 15163200, "maint": 1424640, "m2": 143049, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تكنولوجيا أول", "units": [{"code": "OB-QST-F098B", "type": "Tech", "floor": "1st", "area": 101.0, "out": 0.0, "net": 14448000, "parking": 0, "total": 14448000, "maint": 329280, "m2": 143050, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "Sakan Misr 2", "name": "سكن مصر 2", "seg": "تجاري", "plans": [[15.0, 0.0, 0, 3], [20.0, 0.0, 0, 4], [25.0, 0.0, 0, 5], [50.0, 0.0, 0, 1]], "types": [{"label": "ريتيل أرضي", "units": [{"code": "OB-SM2-G69", "type": "Retail", "floor": "GR", "area": 34.0, "out": 0.0, "net": 5999400, "parking": 0, "total": 5999400, "maint": 0, "m2": 176453, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-SM2-G19", "type": "Commercial", "floor": "GR", "area": 25.0, "out": 0.0, "net": 3702400, "parking": 0, "total": 3702400, "maint": 311780, "m2": 148096, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أول", "units": [{"code": "OB-SM2-F18", "type": "Commercial", "floor": "1st", "area": 25.0, "out": 0.0, "net": 2305900, "parking": 0, "total": 2305900, "maint": 194188, "m2": 92236, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "Serenity Walk Mall", "name": "سيرينيتي ووك", "seg": "تجاري", "plans": [[15.0, 0.0, 0, 3], [20.0, 0.0, 0, 4], [25.0, 0.0, 0, 5], [50.0, 0.0, 0, 1]], "types": [{"label": "إداري تاني", "units": [{"code": "OB-SRW-S44", "type": "Administrative", "floor": "2nd", "area": 45.0, "out": 0.0, "net": 2727000, "parking": 0, "total": 2727000, "maint": 218160, "m2": 60600, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-SRW-G87", "type": "Commercial", "floor": "GR", "area": 22.0, "out": 0.0, "net": 3101200, "parking": 0, "total": 3101200, "maint": 248098, "m2": 140964, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أول", "units": [{"code": "OB-SRW-F20", "type": "Commercial", "floor": "1st", "area": 36.0, "out": 0.0, "net": 4090600, "parking": 0, "total": 4090600, "maint": 327245, "m2": 113628, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "JAZB Mall", "name": "جذب مول", "seg": "تجاري", "plans": [[15.0, 0.0, 0, 3], [20.0, 0.0, 0, 4], [25.0, 0.0, 0, 5], [50.0, 0.0, 0, 1]], "types": [{"label": "ريتيل أرضي", "units": [{"code": "OB-JZB-G06", "type": "Retail", "floor": "GR", "area": 29.0, "out": 0.0, "net": 4685200, "parking": 0, "total": 4685200, "maint": 394545, "m2": 161559, "plan": "", "plan_link": "", "pp": true}]}, {"label": "ريتيل أول", "units": [{"code": "OB-JZB-F26", "type": "Retail", "floor": "1st", "area": 22.0, "out": 0.0, "net": 2161500, "parking": 0, "total": 2161500, "maint": 182026, "m2": 98250, "plan": "", "plan_link": "", "pp": true}]}, {"label": "بنك أرضي", "units": [{"code": "OB-JZB-G08", "type": "Bank", "floor": "GR", "area": 212.0, "out": 0.0, "net": 61213800, "parking": 0, "total": 61213800, "maint": 5154844, "m2": 288744, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تاني", "units": [{"code": "OB-JZB-S40", "type": "Administrative", "floor": "2nd", "area": 26.0, "out": 0.0, "net": 1341100, "parking": 0, "total": 1341100, "maint": 112938, "m2": 51581, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "Rakan", "name": "راكان", "seg": "تجاري", "plans": [[25.0, 0.0, 0, 4], [30.0, 0.0, 0, 4], [30.0, 0.0, 0, 4], [50.0, 0.0, 0, 1]], "types": [{"label": "طبي تالت", "units": [{"code": "OB-RK-M315", "type": "Medical", "floor": "3rd", "area": 68.0, "out": 0.0, "net": 2936400, "parking": 0, "total": 2936400, "maint": 146823, "m2": 43182, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تاني", "units": [{"code": "OB-RK-A224", "type": "Administrative", "floor": "2nd", "area": 68.0, "out": 0.0, "net": 2766900, "parking": 0, "total": 2766900, "maint": 138347, "m2": 40690, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-RK-R016", "type": "Commercial", "floor": "GR", "area": 56.0, "out": 0.0, "net": 5105900, "parking": 0, "total": 5105900, "maint": 0, "m2": 91177, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "Icon Mall", "name": "أيكون مول", "seg": "تجاري", "plans": [[20.0, 0.0, 0, 4], [25.0, 0.0, 0, 5], [50.0, 0.0, 0, 1]], "types": [{"label": "ريتيل أرضي", "units": [{"code": "OB-IC-G23", "type": "Retail", "floor": "GR", "area": 40.0, "out": 0.0, "net": 5139700, "parking": 0, "total": 5139700, "maint": 411176, "m2": 128493, "plan": "", "plan_link": "", "pp": true}]}, {"label": "ريتيل أول", "units": [{"code": "OB-IC-F07", "type": "Retail", "floor": "1st", "area": 51.0, "out": 0.0, "net": 2730500, "parking": 0, "total": 2730500, "maint": 218437, "m2": 53539, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تاني", "units": [{"code": "OB-IC-S15", "type": "Office", "floor": "2nd", "area": 41.0, "out": 0.0, "net": 1783500, "parking": 0, "total": 1783500, "maint": 142682, "m2": 43500, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تالت", "units": [{"code": "OB-IC-T15", "type": "Office", "floor": "3rd", "area": 41.0, "out": 0.0, "net": 1783500, "parking": 0, "total": 1783500, "maint": 142682, "m2": 43500, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "NXT", "name": "NXT", "seg": "تجاري", "plans": [[50.0, 0.0, 0, 1], [50.0, 0.0, 0, 2]], "types": [{"label": "صيدلية أرضي", "units": [{"code": "OB-NXT-R054", "type": "Pharmacy", "floor": "GR", "area": 62.0, "out": 0.0, "net": 10805600, "parking": 0, "total": 10805600, "maint": 911400, "m2": 174284, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تالت", "units": [{"code": "OB-NXT-A310", "type": "Administrative", "floor": "3rd", "area": 77.0, "out": 0.0, "net": 3883900, "parking": 0, "total": 3883900, "maint": 271871, "m2": 50440, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-NXT-R004", "type": "Commercial", "floor": "GR", "area": 34.0, "out": 0.0, "net": 5201000, "parking": 0, "total": 5201000, "maint": 364071, "m2": 152971, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أول", "units": [{"code": "OB-NXT-R137", "type": "Commercial", "floor": "1st", "area": 80.0, "out": 0.0, "net": 4510900, "parking": 0, "total": 4510900, "maint": 315762, "m2": 56386, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "El hurriyah 3", "name": "الحرية 3", "seg": "تجاري", "plans": [[50.0, 0.0, 0, 1], [50.0, 0.0, 0, 2]], "types": [{"label": "إداري تاني", "units": [{"code": "OB-HU3-A202", "type": "Administrative", "floor": "2nd", "area": 60.0, "out": 0.0, "net": 2733900, "parking": 0, "total": 2733900, "maint": 191371, "m2": 45565, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تالت", "units": [{"code": "OB-HU3-A302", "type": "Administrative", "floor": "3rd", "area": 60.0, "out": 0.0, "net": 2733900, "parking": 0, "total": 2733900, "maint": 191371, "m2": 45565, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "STEP", "name": "ستيب", "seg": "تجاري", "plans": [[50.0, 0.0, 0, 1], [50.0, 0.0, 0, 2]], "types": [{"label": "إداري تالت", "units": [{"code": "OB-STP-A305", "type": "Administrative", "floor": "3rd", "area": 50.0, "out": 0.0, "net": 2104500, "parking": 0, "total": 2104500, "maint": 147314, "m2": 42090, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-STP-R036", "type": "Commercial", "floor": "GR", "area": 20.0, "out": 0.0, "net": 3280600, "parking": 0, "total": 3280600, "maint": 229645, "m2": 164030, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أول", "units": [{"code": "OB-STP-R103", "type": "Commercial", "floor": "1st", "area": 37.0, "out": 0.0, "net": 2103000, "parking": 0, "total": 2103000, "maint": 147208, "m2": 56838, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "El Magd 2", "name": "المجد 2", "seg": "تجاري", "plans": [[50.0, 0.0, 0, 1], [50.0, 0.0, 0, 2]], "types": [{"label": "طبي تالت", "units": [{"code": "OB-MG2-M311", "type": "Medical", "floor": "3rd", "area": 107.0, "out": 0.0, "net": 3455500, "parking": 0, "total": 3455500, "maint": 172772, "m2": 32294, "plan": "", "plan_link": "", "pp": true}]}, {"label": "إداري تاني", "units": [{"code": "OB-MG2-A204", "type": "Administrative", "floor": "2nd", "area": 107.0, "out": 0.0, "net": 3763000, "parking": 0, "total": 3763000, "maint": 188151, "m2": 35168, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-MG2-R039", "type": "Commercial", "floor": "GR", "area": 38.0, "out": 0.0, "net": 6233200, "parking": 0, "total": 6233200, "maint": 311661, "m2": 164032, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أول", "units": [{"code": "OB-MG2-R128", "type": "Commercial", "floor": "1st", "area": 10.0, "out": 0.0, "net": 800000, "parking": 0, "total": 800000, "maint": 40000, "m2": 80000, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "El Magd", "name": "المجد 1", "seg": "تجاري", "plans": [[12.5, 12.5, 3, 4], [30.0, 0.0, 0, 3]], "types": [{"label": "تجاري أرضي", "units": [{"code": "OB-MG-R017", "type": "Commercial", "floor": "GR", "area": 75.0, "out": 0.0, "net": 13327600, "parking": 0, "total": 13327600, "maint": 701454, "m2": 177701, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "El hurriyah 2", "name": "الحرية 2", "seg": "تجاري", "plans": [[35.0, 0.0, 0, 2]], "types": [{"label": "إداري / طبي تاني", "units": [{"code": "OB-Hu2-A201", "type": "Administrative - Medical", "floor": "2nd", "area": 96.0, "out": 0.0, "net": 3936800, "parking": 0, "total": 3936800, "maint": 196838, "m2": 41008, "plan": "", "plan_link": "", "pp": true}]}, {"label": "تجاري أرضي", "units": [{"code": "OB-HU2-R012", "type": "Commercial", "floor": "GR", "area": 15.0, "out": 0.0, "net": 2306700, "parking": 0, "total": 2306700, "maint": 115335, "m2": 153780, "plan": "", "plan_link": "", "pp": true}]}]}, {"key": "El Hayah", "name": "الحياة", "seg": "تجاري", "plans": [[50.0, 0.0, 0, 2]], "types": [{"label": "إداري تالت", "units": [{"code": "OB-Ha-A302", "type": "Administrative", "floor": "3rd", "area": 58.0, "out": 0.0, "net": 2256600, "parking": 0, "total": 2256600, "maint": 112830, "m2": 38907, "plan": "", "plan_link": "", "pp": true}]}]}], "media": {"Reveal": {"key": "reveal", "hero": "reveal-hero", "card": "reveal-gate", "tag": "أول كمبوند ذكي متكامل في العبور", "gallery": ["reveal-hero", "reveal-gate", "reveal-street", "reveal-balcony", "reveal-facade", "reveal-kids"], "location": "reveal-location", "masterplans": [["mp-reveal", "1U1WxzYJtUcoPHuiqrFiGnhkqOgf5aSbq", "الماستر بلان"]], "videos": [{"title": "3D Reveal 1", "id": "1HY5uK_xOF67k4nM0m54V-xHawUrid9tD", "mb": 9.4, "src": "video/reveal-3d.mp4", "poster": "reveal-3d-poster"}, {"title": "3D Reveal 2", "id": "1V7jQHbi40a5rAv5Obr8bw9yQmH8md4qt", "mb": 7.5, "poster": "reveal-street", "src": "video/reveal-3d-2.mp4"}, {"title": "فيديو الموقع", "id": "1-6BFO8nRfGfbibA19v5SBJdKjL80HGoz", "mb": 8.4, "poster": "reveal-location", "src": "video/reveal-location.mp4"}]}, "Serenity": {"key": "serenity", "hero": "serenity-hero", "card": "serenity-balcony", "tag": "أعلى نسبة مساحات خضراء في العبور 84%", "gallery": ["serenity-hero", "serenity-aerial", "serenity-balcony", "serenity-facade"], "location": "serenity-location", "masterplans": [["mp-serenity", "14ZDUOdVAqCZSCOuu_tAI52DdsfwlpjPV", "الماستر بلان"]], "videos": [{"title": "Serenity 3D", "id": "1Tm6kD0gtreKDn1FGFi0To8AWRo7nj9Cf", "mb": 8.5, "poster": "serenity-aerial", "src": "video/serenity-3d.mp4"}, {"title": "فيديو الموقع", "id": "1awx1AbufEt1Q5JK47vGS1SdggVdF9beG", "mb": 8.3, "poster": "serenity-facade", "src": "video/serenity-location.mp4"}, {"title": "الموقع على الخريطة", "id": "1za0Qh_0DC3He5V0AoNG-WnJ1uGqdkk8c", "mb": 8.1, "poster": "serenity-hero", "src": "video/serenity-map.mp4"}]}, "NOA": {"key": "noa", "hero": "noa-hero", "card": "noa-hero", "tag": "Lake-Front Living · Above The Ordinary", "gallery": ["noa-hero", "noa-night", "noa-lake"], "location": "noa-location", "masterplans": [["mp-noa-villa", "1CfiYYBTds9nt8LhoYpa-0cPbgvtlduPB", "ماستر بلان الفيلات (A Villa)"], ["mp-noa-float", "1zgiB-YTtkuxPORX19Wy7halQO3Yz97B8", "ماستر بلان Float Studios"]], "videos": [{"title": "3D NOA", "id": "1Zg5fph-vJ3ZCQ__tEiDOFNVor5Wr8eoM", "mb": 8.2, "poster": "noa-lake", "src": "video/noa-3d.mp4"}, {"title": "فيديو الموقع", "id": "1UeNnN-O90uqmfJx9cacfQMNgkqbzp9KF", "mb": 8.4, "poster": "noa-night", "src": "video/noa-location.mp4"}]}, "Quest Towers": {"key": "quest", "hero": "quest-front", "card": "quest-tower", "tag": "أول برج سكني في العبور", "gallery": ["quest-hero", "quest-tower", "quest-aerial", "quest-front", "quest-r5", "quest-interior", "quest-pool", "quest-r8", "quest-wellness", "quest-bbq", "quest-r11"], "location": "quest-location", "masterplans": [["mp-quest", "1XRZlUQU7Chb7FvXJkcB2uCPR2tJH4jBd", "الماستر بلان"]], "videos": [{"title": "3D Quest Towers", "id": "1MWcNNarBiLmPRCCqz0bx2hxa-E8jppTy", "mb": 8.4, "poster": "quest-front", "src": "video/quest-3d.mp4"}, {"title": "Quest Tower 360", "id": "1SzwlIvfNgROlsGtNxjOMW0CLlS2oTpWX", "mb": 8.4, "poster": "quest-aerial", "src": "video/quest-360.mp4"}, {"title": "فيديو الموقع", "id": "1ewDh2nyG6WKJ24L3nup3NTye4wH2ffmD", "mb": 8.5, "poster": "quest-hero", "src": "video/quest-location.mp4"}]}, "Mid Park": {"key": "midpark", "hero": "midpark-r10", "card": "midpark-r15", "tag": "82% مساحات خضراء على سنترال بارك", "gallery": ["midpark-r10", "midpark-r15", "midpark-r05", "midpark-r16"], "location": null, "masterplans": [["mp-midpark", "1_ZKZ3mogF9zzVYZS_wS_mZvJ1d_THDXA", "الماستر بلان"]], "videos": [{"title": "MidPark 3D", "id": "1XmvCjxJHWEulOf-9m9iHTRx8lZZSAnGG", "mb": 8.3, "poster": "midpark-r10", "src": "video/midpark-3d.mp4"}, {"title": "فيديو الموقع", "id": "1BzX1N46tpqqAjE-Z0_mM-EvSrygcnLku", "mb": 8.4, "poster": "midpark-03", "src": "video/midpark-location.mp4"}]}, "Al Ashraaf New Compound": {"key": "alashraaf-new", "hero": "obour4-land", "card": "obour4-card", "tag": "قريبًا · 13 فدان على خط 10", "gallery": ["obour4-location", "obour4-mp2", "obour4-land"], "location": "obour4-location", "masterplans": [["obour4-mp2", "", "الماستر بلان التخيلي"]], "videos": []}}, "comm_gallery": {"Quest Mall": ["cr-quest-mall-1", "cr-quest-mall-2", "cr-quest-mall-3", "cr-quest-mall-4"], "Sakan Misr 2": ["cr-sakan-misr-2-1"], "Serenity Walk Mall": ["cr-serenity-walk-mall-1", "cr-serenity-walk-mall-2", "cr-serenity-walk-mall-3", "cr-serenity-walk-mall-4"], "JAZB Mall": ["cr-jazb-mall-1", "cr-jazb-mall-2", "cr-jazb-mall-3", "cr-jazb-mall-4"], "Rakan": ["cr-rakan-1", "cr-rakan-2", "cr-rakan-3", "cr-rakan-4"], "Icon Mall": ["cr-icon-mall-1", "cr-icon-mall-2", "cr-icon-mall-3", "cr-icon-mall-4"], "NXT": ["cr-nxt-1", "cr-nxt-2"], "El hurriyah 3": ["cr-el-hurriyah-3-1", "cr-el-hurriyah-3-2", "cr-el-hurriyah-3-3", "cr-el-hurriyah-3-4"], "STEP": ["cr-step-1", "cr-step-2", "cr-step-3", "cr-step-4"], "El Magd 2": ["cr-el-magd-2-1", "cr-el-magd-2-2", "cr-el-magd-2-3", "cr-el-magd-2-4"], "El Magd": ["cr-el-magd-1", "cr-el-magd-2"], "El hurriyah 2": ["cr-el-hurriyah-2-1"], "El Hayah": ["cr-el-hayah-1", "cr-el-hayah-2", "cr-el-hayah-3", "cr-el-hayah-4"]}, "edition": "broker", "lock": "3f17ebe2091ed1c614c7203b45d96d53693bac6a689c462031a135d432acf50e"};
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D = window.DATA;
+const SALES = D.edition === 'sales';
+if(SALES) document.getElementById('edTag').hidden = false;
+/* Broker edition: each type exposes ONLY its cheapest unit (residential: never ground floor, so the broker can't see the full inventory) */
+if(!SALES) D.calc.forEach(c=>c.types.forEach(t=>{
+  const u=[...t.units].sort((a,b)=>a.total-b.total), up=c.seg==='سكني'?u.filter(x=>x.floor!=='GR'):u;
+  t.units=[(up.length?up:u)[0]];
+}));
+const split = t => String(t||'').split(/،|,(?!\d{3})|\n|\s-\s/).map(x=>x.trim()).filter(Boolean);
+const driveView = id => ['htt','ps://drive.google.com/file/d/',id,'/view'].join('');
+const driveDl = id => ['htt','ps://drive.google.com/uc?export=download&id=',id].join('');
+const driveFolder = id => ['htt','ps://drive.google.com/drive/folders/',id].join('');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ICON = {
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>'
+};
+
+/* ---------- partner links (from the partners sheet) ---------- */
+const PARTNERS = (D.partners||[]).map(([re,url])=>[new RegExp(re,'i'),url]);
+const partnerUrl = t => { for(const [re,u] of PARTNERS) if(re.test(t)) return u; return ''; };
+const plink = (txt, url) => `<a class="plink" href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>`;
+/* linkify any partner name inside free text, part by part */
+function linkify(text){
+  if(!text) return '';
+  /* link only the Latin name run that matches a partner, keep the rest as text */
+  return esc(text).replace(/[A-Za-z][A-Za-z0-9&;+.'()\- ]*[A-Za-z0-9)]?/g, run => { const u=partnerUrl(run.replace(/&amp;/g,'&')); return u ? `<a class="plink" href="${esc(u)}" target="_blank" rel="noopener">${run.trim()}</a>${/\s$/.test(run)?' ':''}` : run; });
+}
+document.querySelectorAll('.pl').forEach(el=>{ const u=partnerUrl(el.textContent); if(u) el.innerHTML=plink(el.textContent,u); });
+
+/* ---------- shared pieces ---------- */
+const shot = (src, cap, cls='') => `<figure class="shot ${cls}"><button class="zoom" type="button" data-src="img/${src}.jpg" data-cap="${esc(cap)}"><img src="img/${src}.jpg" alt="${esc(cap)}" loading="lazy"></button>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
+const fact = (k, v, html) => v ? `<div class="fact"><small>${k}</small><strong>${html?v:esc(v)}</strong></div>` : '';
+const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
+const avail = n => SALES ? `<span class="pill ${n<=3?'low':''}">${n} وحدة متاحة</span>` : '';
+
+function unitTypes(key){
+  const c = D.calc.find(x => x.key === key);
+  if(!c || !c.types.length) return '';
+  const plansOf = T => c.plans.map(([dp,sp,after,yrs])=>{ const rest=T-T*dp/100-T*sp/100; return {dp,sp,after,yrs,d:T*dp/100,m:rest/(yrs*12)}; });
+  return `<div class="step-sec"><div class="h3row"><h3><span class="stepn">4</span> الوحدات المتاحة وأنظمة السداد</h3>${SALES?`<span class="kicker">${c.types.reduce((a,t)=>a+t.units.length,0)} وحدة</span>`:''}</div><div class="utypes">${
+    c.types.map((t,i)=>{ const a=[...new Set(t.units.map(u=>u.area))].sort((x,y)=>x-y), T=t.units[0].total, P=plansOf(T);
+      return `<a class="ut" href="#plans" data-calc="${esc(key)}" data-type="${i}"><b>${esc(t.label)}</b>${avail(t.units.length)}<span class="ar">المساحات: <span class="num">${a.length>3?a[0]+' – '+a[a.length-1]:a.join(' · ')}</span> م²</span><span></span>
+        <div class="from"><small>يبدأ من</small><span class="num">${fmt(T)} ج</span></div>
+        ${P.length?`<div class="pl-mini">${P.map(p=>`<div><span>${p.dp}% مقدم${p.sp?` + ${p.sp}%`:''} · ${p.yrs} سنين</span><b class="num">${fmt(p.m)} / شهر</b></div>`).join('')}</div>`:''}
+        <span class="go">احسب قسطك ←</span></a>`; }).join('')
+  }</div><p class="note" style="margin-top:10px">الأقساط محسوبة على أقل سعر في كل نوع. ${SALES?'دوس على النوع عشان تختار الوحدة وتشوف كل التفاصيل.':'دوس على النوع عشان تشوف التفاصيل وأنظمة السداد.'}</p></div>`;
+}
+
+/* ---------- Location: Google Maps satellite, about 2 km around the project ---------- */
+function mapBlock(name, p){
+  const g=(D.geo||{})[name]; const z = matchMedia('(min-width:760px)').matches ? 14 : 13;
+  const src = g ? ['htt','ps://maps.google.com/maps?q=',g[0],',',g[1],'&t=k&z=',z,'&hl=ar&output=embed'].join('') : '';
+  return `<div class="step-sec"><div class="h3row"><h3><span class="stepn">1</span> الموقع</h3></div>
+    <div class="loc">
+      ${src?`<div class="mapbox"><iframe src="${src}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع ${esc(name)} على الخريطة" allowfullscreen></iframe></div>`:''}
+      <div class="card meta"><dl>
+        ${row('الوصف', p.location_description)}${row('الطرق والمحاور', p.main_roads)}${row('قريب من', p.nearby_landmarks)}
+        ${row('المسافات', p.travel_times)}${row('مدارس', p.schools_nearby)}${row('مستشفيات', p.hospitals_nearby)}
+      </dl>${p.google_maps_link?`<a class="btn ghost" href="${esc(p.google_maps_link)}" target="_blank" rel="noopener">افتح في Google Maps</a>`:''}</div>
+    </div></div>`;
+}
+
+/* ---------- City groups: العبور first, then العبور الجديدة (city set in build.py) ---------- */
+const CITY_ORDER = ['العبور','العبور الجديدة'];
+function byCity(items, cityOf, card){
+  const g = {}; items.forEach(x=>{ const c=cityOf(x)||'العبور'; (g[c]=g[c]||[]).push(x); });
+  return [...CITY_ORDER.filter(c=>g[c]), ...Object.keys(g).filter(c=>!CITY_ORDER.includes(c))].map(c=>
+    `<div class="citygrp"><h3 class="cityh">${esc(c)} <small>${g[c].length} ${g[c].length>2&&g[c].length<11?'مشاريع':'مشروع'}</small></h3><div class="picker">${g[c].map(card).join('')}</div></div>`).join('');
+}
+
+/* ---------- Residential ---------- */
+const PROJ = D.residential.filter(p => D.media[p.project]);
+const byKey = {}; PROJ.forEach(p => byKey[D.media[p.project].key] = p);
+const resUnits = p => { const c=D.calc.find(x=>x.key===p.project); return c?c.types.reduce((a,t)=>a+t.units.length,0):0; };
+document.getElementById('pcards').innerHTML = byCity(PROJ, p=>p.city, p => { const m = D.media[p.project], n=resUnits(p);
+  return `<button class="pcard" type="button" data-p="${m.key}" aria-pressed="false"><img src="img/${m.card}.jpg" alt="">${p.soon?'<span class="soon">قريبًا</span>':''}<span class="t"><b>${esc(p.project_name_ar)}</b>${p.card_sub?`<small class="csub">${esc(p.card_sub)}</small>`:''}<span>${esc(m.tag)}</span>${SALES&&n?`<i>${n} وحدة متاحة</i>`:''}</span></button>`; });
+
+function renderProject(k, scroll){
+  const p = byKey[k], m = D.media[p.project];
+  const usps = [p.usp_1,p.usp_2,p.usp_3,p.usp_4].filter(Boolean);
+  const amen = split(p.amenities), smart = split(p.security_smart);
+  const area = p.land_area_feddan ? `${p.land_area_feddan} فدان${p.land_area_m2?` · ${p.land_area_m2} م²`:''}` : '';
+  const ratio = p.built_up_pct ? (p.green_open_pct ? `${p.built_up_pct} مباني · ${p.green_open_pct} مساحات خضراء` : `${p.built_up_pct} مباني من مساحة الأرض`) : '';
+  const brochure = p.brochure_ids[0];
+  document.getElementById('projBox').innerHTML = `
+  <div class="proj" id="projTop">
+    <div class="phero"><img src="img/${m.hero}.jpg" alt="${esc(p.project_name_ar)}"><div class="cap"><div class="kicker">${esc(p.project)} · ${esc(p.city)}</div><h2>${esc(p.project_name_ar)}</h2><p>${esc(p.project_type)}</p></div></div>
+    <div class="actions">
+      ${p.soon?'':`<a class="btn" href="#plans" data-calc="${esc(p.project)}">احسب قسطك</a>`}
+      <button class="btn ghost" type="button" data-fs="${esc(k)}">${ICON.copy} Factsheet للواتس</button>
+      <button class="btn ghost" type="button" data-ppdf="${esc(k)}">${ICON.pdf} PDF المشروع</button>
+      <span class="msg" data-fsmsg></span>
+    </div>
+    ${p.soon?'<div class="soonnote"><b>المشروع قريبًا ولسه متطرحش.</b> الوحدات والأسعار وأنظمة السداد بتتعلن وقت الطرح.</div>':''}
+    ${mapBlock(p.project, p)}
+    <div class="step-sec"><div class="h3row"><h3><span class="stepn">2</span> الماستر بلان</h3></div>
+      <div class="mp">${m.masterplans.map(x=>`<div>${shot(x[0], x[2])}${x[1]?`<div class="dl"><a class="btn ghost" href="${driveDl(x[1])}" target="_blank" rel="noopener">تحميل ${esc(x[2])}</a></div>`:''}</div>`).join('')}</div>
+      <h3 class="sub">المشروع بالأرقام</h3>
+      <div class="facts">
+        ${fact('المدينة', [p.city,p.district].filter(Boolean).join(' · '))}
+        ${fact('مساحة الأرض', area)}
+        ${fact('نسبة البناء', ratio)}
+        ${fact('عدد المباني', p.buildings_count)}
+        ${fact('الأدوار', p.floors)}
+        ${fact('إجمالي الوحدات', p.total_units)}
+        ${fact('أنواع الوحدات', p.unit_types)}
+        ${fact('التشطيب', p.finishing)}
+        ${fact('الاستلام', p.delivery)}
+        ${fact('حالة التنفيذ', p.construction_status)}
+        ${fact('الاستشاري', linkify(p.consultant), true)}
+        ${fact('الشركاء', linkify(p.partners), true)}
+      </div>
+    </div>
+    <div class="step-sec"><div class="h3row"><h3><span class="stepn">3</span> صور المشروع والخدمات</h3><span class="kicker">${m.gallery.length} صورة</span></div>
+      <div class="gallery">${m.gallery.map(g=>shot(g,'')).join('')}</div>
+      ${m.videos.length?`<div class="videos" style="margin-top:12px">${
+        m.videos.map(v => (v.src && !window.__GAS && !window.__NOVID)
+          ? `<div><video class="vplayer" controls playsinline preload="none" poster="img/${v.poster}.jpg" src="${v.src}"></video></div>`
+          : `<a class="vcard" href="${driveView(v.id)}" target="_blank" rel="noopener"><img src="img/${v.poster}.jpg" alt="" loading="lazy"><span class="play"><i>▶</i></span><span class="vt">${esc(v.title)}<small>بيتفتح على Google Drive · ${v.mb} MB</small></span></a>`
+        ).join('')}</div>`:''}
+      ${usps.length?`<h3 class="sub">ليه ${esc(p.project_name_ar)}؟</h3><ol class="usp">${usps.map(u=>`<li><span>${esc(u)}</span></li>`).join('')}</ol>`:''}
+      ${amen.length?`<h3 class="sub">الخدمات</h3><div class="chips">${amen.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}
+      <div class="twocol" style="margin-top:12px">
+        ${smart.length?`<div class="card"><h3 style="margin-bottom:10px">الأمن والأنظمة الذكية</h3><ul class="clean">${smart.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+        <div class="card meta"><h3 style="margin-bottom:10px">تفاصيل الوحدات</h3><dl>
+          ${row('عدد الغرف', p.bedrooms_available)}${row('دوبلكس', p.duplex_available)}
+          ${row('حديقة أو روف', p.garden_roof_units)}${row('الجراج', p.parking_type)}${row('الكلوب هاوس', p.clubhouse)}
+          ${row('حمامات السباحة', p.pools)}${row('خدمات فندقية', p.hotel_services)}${row('الحيوانات الأليفة', p.pet_friendly)}
+        </dl></div>
+      </div>
+      <div class="card" style="margin-top:12px${p.soon?';display:none':''}"><h3>تحميلات</h3><div class="dl">
+        ${brochure?`<a class="btn" href="${driveDl(brochure)}" target="_blank" rel="noopener">تحميل البروشور</a><a class="btn ghost" href="${driveView(brochure)}" target="_blank" rel="noopener">عرض البروشور</a>`:''}
+        ${p.media_ids[0]?`<a class="btn ghost" href="${driveFolder(p.media_ids[0])}" target="_blank" rel="noopener">كل الصور والفيديوهات</a>`:''}
+      </div></div>
+    </div>
+    ${p.soon?(p.eoi?`<div class="step-sec"><div class="h3row"><h3><span class="stepn">4</span> الوحدات والأسعار</h3></div><div class="soonnote eoi">${esc(p.eoi)}</div></div>`:''):unitTypes(p.project)}
+  </div>`;
+  document.querySelectorAll('#pcards .pcard').forEach(c=>c.setAttribute('aria-pressed', c.dataset.p===k));
+  if(scroll) document.getElementById('projTop').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+}
+document.querySelectorAll('#pcards .pcard').forEach(c=>c.addEventListener('click',()=>renderProject(c.dataset.p,true)));
+if(PROJ.length) renderProject(D.media[PROJ[0].project].key,false);
+
+/* ---------- Commercial ---------- */
+const COMM_BY = {}; D.commercial.forEach(p=>COMM_BY[p.project]=p);
+const COMM = D.calc.filter(c=>c.seg==='تجاري'&&c.types.length);
+const cRange = c => { const all=c.types.flatMap(t=>t.units); return {n:all.length, from:Math.min(...all.map(u=>u.total))}; };
+const commHero = k => (D.comm_hero||{})[k] || 'ashraaf-logo.jpg';
+document.getElementById('ccards').innerHTML = byCity(COMM, c=>(COMM_BY[c.key]||{}).city, c=>{ const p=COMM_BY[c.key]||{}, r=cRange(c);
+  return `<button class="pcard ccard" type="button" data-c="${esc(c.key)}" aria-pressed="false"><img src="img/${commHero(c.key)}" alt="" loading="lazy"><span class="t"><b>${esc(c.name)}</b><span>${esc(p.city||'')} · يبدأ من <span class="num">${fmt(r.from)}</span> ج</span>${SALES?`<i>${r.n} وحدة متاحة</i>`:''}</span></button>`; });
+function renderComm(k, scroll){
+  const c = COMM.find(x=>x.key===k), p = COMM_BY[k]||{project:k,project_name_ar:c.name};
+  const area = p.land_area_feddan ? `${p.land_area_feddan} فدان${p.land_area_m2?` · ${p.land_area_m2} م²`:''}` : (p.land_area_m2?`${p.land_area_m2} م²`:'');
+  const brochure = (p.brochure_ids||[])[0], amen = split(p.amenities), smart = split(p.security_smart);
+  const usps = [p.usp_1,p.usp_2,p.usp_3,p.usp_4].filter(Boolean);
+  const plans = (D.comm_plans||{})[k]||{}, gal = (D.comm_gallery||{})[k]||[];
+  const FLN = {GR:'الدور الأرضي','1st':'الدور الأول','2nd':'الدور التاني','3rd':'الدور التالت'};
+  document.getElementById('commBox').innerHTML = `
+  <div class="proj" id="commTop">
+    <div class="phero"><img src="img/${commHero(k)}" alt=""><div class="cap"><div class="kicker">${esc(p.project||k)} · ${esc(p.city||'')}</div><h2>${esc(c.name)}</h2><p>${esc(p.project_type||'')}</p></div></div>
+    <div class="actions">
+      <a class="btn" href="#plans" data-calc="${esc(k)}">احسب قسطك</a>
+      <button class="btn ghost" type="button" data-fs="${esc(k)}">${ICON.copy} Factsheet للواتس</button>
+      <button class="btn ghost" type="button" data-ppdf="${esc(k)}">${ICON.pdf} PDF المشروع</button>
+      <span class="msg" data-fsmsg></span>
+    </div>
+    ${mapBlock(k, p)}
+    <div class="step-sec"><div class="h3row"><h3><span class="stepn">2</span> رسومات الأدوار</h3></div>
+      ${Object.keys(plans).length?`<div class="gallery">${Object.entries(plans).map(([f,s])=>shot(s, FLN[f]||f, 'plan')).join('')}</div>`:'<p class="note">رسومات الأدوار مع إدارة المبيعات.</p>'}
+      <h3 class="sub">المشروع بالأرقام</h3>
+      <div class="facts">
+        ${fact('المدينة', [p.city,p.district].filter(Boolean).join(' · '))}
+        ${fact('مساحة الأرض', area)}
+        ${fact('الأدوار', p.floors)}
+        ${fact('إجمالي الوحدات', p.total_units)}
+        ${fact('الأنشطة', p.unit_types)}
+        ${fact('التشطيب', p.finishing)}
+        ${fact('الجراج', p.parking_type)}
+        ${fact('الاستلام', p.delivery)}
+        ${fact('الاستشاري', linkify(p.consultant), true)}
+        ${fact('الشركاء', linkify(p.partners), true)}
+      </div>
+    </div>
+    <div class="step-sec"><div class="h3row"><h3><span class="stepn">3</span> صور المشروع والخدمات</h3>${gal.length?`<span class="kicker">${gal.length} صورة</span>`:''}</div>
+      ${gal.length?`<div class="gallery">${gal.map(g=>shot(g,'')).join('')}</div>`:''}
+      ${usps.length?`<ol class="usp">${usps.map(u=>`<li><span>${esc(u)}</span></li>`).join('')}</ol>`:''}
+      ${amen.length?`<h3 class="sub">الخدمات</h3><div class="chips">${amen.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}
+      ${smart.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:10px">الأمن</h3><ul class="clean">${smart.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+      ${brochure||p.media_ids?.[0]?`<div class="card" style="margin-top:12px"><h3>تحميلات</h3><div class="dl">${brochure?`<a class="btn" href="${driveDl(brochure)}" target="_blank" rel="noopener">تحميل البروشور</a><a class="btn ghost" href="${driveView(brochure)}" target="_blank" rel="noopener">عرض البروشور</a>`:''}${p.media_ids?.[0]?`<a class="btn ghost" href="${driveFolder(p.media_ids[0])}" target="_blank" rel="noopener">كل الصور والفيديوهات</a>`:''}</div></div>`:''}
+    </div>
+    ${unitTypes(k)}
+  </div>`;
+  document.querySelectorAll('#ccards .pcard').forEach(x=>x.setAttribute('aria-pressed', x.dataset.c===k));
+  if(scroll) document.getElementById('commTop').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+}
+document.querySelectorAll('#ccards .pcard').forEach(x=>x.addEventListener('click',()=>renderComm(x.dataset.c,true)));
+if(COMM.length) renderComm(COMM[0].key,false);
+
+/* ---------- lightbox with zoom: pinch, Ctrl +/- (or + / -), Ctrl+wheel / trackpad pinch, double-tap, drag ---------- */
+const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('p');
+let lbList=[], lbI=0; const Z={s:1,x:0,y:0}, ZMAX=5;
+function zApply(){ lbImg.style.transform = (Z.s===1&&!Z.x&&!Z.y) ? '' : `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; lb.classList.toggle('zoomed',Z.s>1); }
+function zClamp(){ const mx=Math.max(0,(lbImg.offsetWidth*Z.s-lb.clientWidth)/2), my=Math.max(0,(lbImg.offsetHeight*Z.s-lb.clientHeight)/2); Z.x=Math.min(mx,Math.max(-mx,Z.x)); Z.y=Math.min(my,Math.max(-my,Z.y)); }
+function zReset(){ Z.s=1; Z.x=0; Z.y=0; zApply(); }
+function zoomAt(px,py,ns){ ns=Math.min(ZMAX,Math.max(1,ns)); const r=lbImg.getBoundingClientRect(), c0x=r.left+r.width/2-Z.x, c0y=r.top+r.height/2-Z.y, k=ns/Z.s;
+  Z.x=(px-c0x)-k*(px-c0x-Z.x); Z.y=(py-c0y)-k*(py-c0y-Z.y); Z.s=ns; if(ns===1){Z.x=0;Z.y=0;} zClamp(); zApply(); }
+function zStep(f){ const r=lbImg.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,Z.s*f); }
+function lbShow(){const z=lbList[lbI]; zReset(); lbImg.src=z.dataset.src; lbImg.alt=z.dataset.cap; lbCap.textContent=z.dataset.cap; lb.classList.toggle('single',lbList.length<2);}
+function lbOpen(){ lbShow(); lb.classList.add('on'); lb.querySelector('.close').focus(); }
+document.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom');
+  if(z){ lbList=[...document.querySelectorAll('section.on .zoom')]; lbI=Math.max(0,lbList.indexOf(z)); lbOpen(); return; }
+  const im=e.target.closest('.phero img,.person img');   /* project hero + management photos open in the viewer too */
+  if(im){ lbList=[{dataset:{src:im.getAttribute('src'),cap:im.alt||''}}]; lbI=0; lbOpen(); }
+});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(e.target===lb||b&&b.dataset.act==='close'){lb.classList.remove('on');return;}
+  if(!b) return; const a=b.dataset.act;
+  if(a==='next'){lbI=(lbI+1)%lbList.length;lbShow();} else if(a==='prev'){lbI=(lbI-1+lbList.length)%lbList.length;lbShow();}
+  else if(a==='zin') zStep(1.4); else if(a==='zout') zStep(1/1.4); else if(a==='zreset') zReset(); });
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')lb.classList.remove('on');
+  if(e.key==='ArrowLeft'&&Z.s===1){lbI=(lbI+1)%lbList.length;lbShow();} if(e.key==='ArrowRight'&&Z.s===1){lbI=(lbI-1+lbList.length)%lbList.length;lbShow();}
+  /* Ctrl +/- and Ctrl 0 zoom the picture instead of the whole page while the viewer is open */
+  const out=e.key==='-'||e.key==='_'||e.code==='NumpadSubtract', inn=e.key==='+'||e.key==='='||e.code==='NumpadAdd';
+  if(out||inn){ e.preventDefault(); zStep(out?1/1.4:1.4); } else if(e.key==='0'){ e.preventDefault(); zReset(); } });
+lb.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.clientX,e.clientY,Z.s*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.004)); },{passive:false});
+(function(){ const ptr=new Map(); let pinch=null, moved=false, sx=0, sy=0, tapAt=0, wasPinch=false;
+  lbImg.addEventListener('pointerdown',e=>{ try{lbImg.setPointerCapture(e.pointerId);}catch(_){} ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===1){ sx=e.clientX; sy=e.clientY; moved=false; wasPinch=false; }
+    if(ptr.size===2){ const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:Z.s}; wasPinch=true; } });
+  lbImg.addEventListener('pointermove',e=>{ const p=ptr.get(e.pointerId); if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+    if(Math.hypot(e.clientX-sx,e.clientY-sy)>8) moved=true;
+    if(ptr.size===2&&pinch){ const [a,b]=[...ptr.values()]; zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d); }
+    else if(ptr.size===1&&Z.s>1){ Z.x+=dx; Z.y+=dy; zClamp(); zApply(); } });
+  const up=e=>{ if(!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if(ptr.size<2) pinch=null;
+    if(ptr.size===0&&!moved&&!wasPinch&&e.type==='pointerup'){ const t=Date.now(); if(t-tapAt<320){ tapAt=0; if(Z.s>1) zReset(); else zoomAt(e.clientX,e.clientY,2.5); } else tapAt=t; } };
+  lbImg.addEventListener('pointerup',up); lbImg.addEventListener('pointercancel',up);
+})();
+
+/* ---------- Calculator (Al Ashraaf Agent Data) ---------- */
+const CALC = D.calc;
+const FLOOR={GR:"الأرضي","1st":"الأول","2nd":"التاني","3rd":"التالت","4th":"الرابع","5th":"الخامس","6th":"السادس","7th":"السابع","8th":"التامن","9th":"التاسع","10th":"العاشر","11th":"الحادي عشر","12th":"التاني عشر"};
+const INFO = {}; D.residential.concat(D.commercial).forEach(p=>INFO[p.project]=p);
+if(!SALES){ document.getElementById('cUnitStep').style.display='none'; document.getElementById('calcLede').textContent='اختار المشروع ونوع الوحدة، وهيظهرلك السعر وكل أنظمة السداد. تقدر تنسخ العرض أو تطلعه PDF.'; }
+const cProj=document.getElementById('cProj'), cType=document.getElementById('cType'), cUnit=document.getElementById('cUnit'), cOffer=document.getElementById('cOffer');
+cProj.innerHTML = ['سكني','تجاري'].map(t=>`<optgroup label="${t}">${CALC.map((x,i)=>x.seg===t&&x.types.length?`<option value="${i}">${esc(x.name)}</option>`:'').join('')}</optgroup>`).join('');
+function onProj(){ const x=CALC[cProj.value]; cType.innerHTML=x.types.map((t,i)=>`<option value="${i}">${esc(t.label)}${SALES?` · ${t.units.length} متاح`:''}</option>`).join(''); onType(); }
+function onType(){ const t=CALC[cProj.value].types[cType.value]; cUnit.innerHTML=t.units.map((u,i)=>`<option value="${i}">${esc(u.code)} · ${u.area} م² · ${fmt(u.total)} ج</option>`).join(''); renderOffer(); }
+function plansFor(x,u){
+  return x.plans.map(pl=>{ const [dp,sp,after,yrs]=pl, T=u.total, d=T*dp/100, e=T*sp/100, rest=T-d-e;
+    return {label:`${dp}% مقدم${sp?` + ${sp}% بعد ${after} شهور`:''}`, yrs, dp, sp, after, d, e, rest, m:rest/(yrs*12), q:rest/(yrs*4)}; });
+}
+const mpct = u => u.maint&&u.net ? `${+(u.maint/u.net*100).toFixed(1)}%` : '';
+function current(){ const x=CALC[cProj.value], t=x.types[cType.value], u=t.units[cUnit.value]; return {x,t,u}; }
+/* unit drawing: residential unit plan, or the commercial floor plan for the unit's floor */
+function planOf(x,u){
+  if(u.plan) return {src:'fp-'+u.plan, cap:`رسمة الوحدة ${u.code} · ${u.area} م²`};
+  const f=((D.comm_plans||{})[x.key]||{})[u.floor];
+  if(f) return {src:f, cap:`رسمة الدور ${FLOOR[u.floor]||u.floor} · ${x.name}`};
+  return null;
+}
+function renderOffer(){
+  const {x,t,u}=current(), P=plansFor(x,u), pl=planOf(x,u);
+  cOffer.innerHTML = `
+    <div class="ohead">
+      <div class="ospec">
+        <div class="kicker">${esc(x.name)} · ${esc(t.label)}</div>
+        <div class="code">${esc(u.code)}</div>
+        <dl>
+          <dt>المساحة</dt><dd><span class="num">${u.area}</span> م²${u.out?` + <span class="num">${u.out}</span> م² خارجي`:''}</dd>
+          ${u.floor?`<dt>الدور</dt><dd>${FLOOR[u.floor]||esc(u.floor)}</dd>`:''}
+          <dt>سعر الوحدة</dt><dd class="num">${fmt(u.net)} ج</dd>
+          ${u.parking?`<dt>الجراج</dt><dd class="num">${fmt(u.parking)} ج</dd>`:''}
+          ${u.m2?`<dt>سعر المتر</dt><dd class="num">${fmt(u.m2)} ج</dd>`:''}
+          ${u.maint?`<dt>وديعة الصيانة (${mpct(u)})</dt><dd class="num">${fmt(u.maint)} ج</dd>`:''}
+        </dl>
+        <div class="total"><span>الإجمالي${u.parking?' شامل الجراج':''}</span><b class="num">${fmt(u.total)} ج</b></div>
+        <div class="oacts">
+          <button class="btn" type="button" id="pdfOffer">${ICON.pdf} عرض PDF</button>
+          <button class="btn ghost" type="button" id="copyOffer">${ICON.copy} انسخ العرض</button>
+          <span class="msg" id="copyMsg" role="status"></span>
+        </div>
+      </div>
+      <div>${pl?shot(pl.src, pl.cap, 'plan'):`<div class="noplan">الرسمة دي لسه مترفعتش.</div>`}</div>
+    </div>
+    ${P.length?`<div><div class="h3row"><h3>أنظمة السداد</h3><span class="kicker">${P.length} أنظمة</span></div><div class="plans">${
+      P.map(p=>`<div class="plan"><div class="ph"><b>${esc(p.label)}</b><span>${p.yrs} سنين</span></div>
+        <dl><dt>المقدم</dt><dd class="num">${fmt(p.d)} ج</dd>${p.sp?`<dt>بعد ${p.after} شهور</dt><dd class="num">${fmt(p.e)} ج</dd>`:''}<dt>القسط الربع سنوي</dt><dd class="num">${fmt(p.q)} ج</dd></dl>
+        <div class="mo"><small>القسط الشهري</small><b class="num">${fmt(p.m)}</b></div></div>`).join('')
+    }</div></div>`:'<p class="note">أنظمة السداد للمشروع ده مع إدارة المبيعات.</p>'}`;
+  document.getElementById('copyOffer').addEventListener('click', copyOffer);
+  document.getElementById('pdfOffer').addEventListener('click', makePdf);
+}
+function offerText(){
+  const {x,t,u}=current(), P=plansFor(x,u), info=INFO[x.key]||{};
+  const L=[];
+  L.push(`عرض سعر · الأشراف للتطوير العقاري`);
+  L.push(`المشروع: ${x.name}${info.city?` (${info.city})`:''}`);
+  L.push(`كود الوحدة: ${u.code}`);
+  L.push(`النوع: ${t.label}${u.floor?` · الدور ${FLOOR[u.floor]||u.floor}`:''}`);
+  L.push(`المساحة: ${u.area} م²${u.out?` + ${u.out} م² مساحة خارجية`:''}`);
+  L.push(`سعر الوحدة: ${fmt(u.net)} جنيه`);
+  if(u.parking) L.push(`الجراج: ${fmt(u.parking)} جنيه`);
+  L.push(`الإجمالي${u.parking?' شامل الجراج':''}: ${fmt(u.total)} جنيه`);
+  if(u.maint) L.push(`وديعة الصيانة (${mpct(u)} من سعر الوحدة): ${fmt(u.maint)} جنيه`);
+  if(info.finishing) L.push(`التشطيب: ${info.finishing}`);
+  if(info.delivery) L.push(`الاستلام: ${info.delivery}`);
+  if(P.length){ L.push(''); L.push('أنظمة السداد (على الإجمالي):');
+    P.forEach((p,i)=>L.push(`${i+1}) ${p.label} · ${p.yrs} سنين: مقدم ${fmt(p.d)}${p.sp?` + ${fmt(p.e)} بعد ${p.after} شهور`:''} · قسط شهري ${fmt(p.m)} · أو ربع سنوي ${fmt(p.q)}`)); }
+  const mpl = (info.masterplan_link||'').match(/https?:\/\/\S+/g)||[];
+  if(u.plan_link||mpl.length){ L.push('');
+    if(u.plan_link) L.push(`رسمة الوحدة: ${u.plan_link}`);
+    mpl.forEach((l,i)=>L.push(`الماستر بلان${mpl.length>1?' '+(i+1):''}: ${l}`)); }
+  L.push(''); L.push(`الأسعار بتاريخ ${D.built} وقابلة للتغيير، والعرض الرسمي من إدارة المبيعات.`);
+  return L.join('\n');
+}
+async function copyText(txt,msg){
+  try{ await navigator.clipboard.writeText(txt); msg.textContent='اتنسخ ✓'; }
+  catch(e){ const ta=document.createElement('textarea'); ta.className='cp'; ta.value=txt; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} ta.remove();
+    msg.textContent = ok ? 'اتنسخ ✓' : 'النسخ مش متاح هنا، افتح الموقع في تاب لوحده'; }
+  setTimeout(()=>{msg.textContent='';},3000);
+}
+const copyOffer = () => copyText(offerText(), document.getElementById('copyMsg'));
+cProj.addEventListener('change',onProj); cType.addEventListener('change',onType); cUnit.addEventListener('change',renderOffer);
+onProj();
+document.getElementById('calcNote').textContent = `الأسعار بتاريخ ${D.built} وقابلة للتغيير. الأقساط محسوبة على الإجمالي بأقساط متساوية، والعرض الرسمي من إدارة المبيعات.`;
+
+/* ---------- PDF offer: client-ready, A4, unit drawing + price + every payment plan ---------- */
+const dmy = d => d.toLocaleDateString('en-GB');
+function offerHtml(){
+  const {x,t,u}=current(), P=plansFor(x,u), info=INFO[x.key]||{}, pl=planOf(x,u);
+  const m = D.media[x.key]; const hero = m ? `img/${m.hero}.jpg` : `img/${commHero(x.key)}`;
+  const today=new Date(), until=new Date(today.getTime()+3*864e5);
+  const top = `<div class="top"><img src="img/ashraaf-logo-header.png" alt=""><div class="t"><b>عرض سعر</b><span>تاريخ العرض <span class="num">${dmy(today)}</span> · ساري حتى <span class="num">${dmy(until)}</span></span></div></div>`;
+  const foot = n => `<div class="foot"><span><b>الأشراف للتطوير العقاري</b> · Al Ashraaf Developments</span><span class="num">${esc(u.code)} · ${n}/2</span></div>`;
+  const facts = [['النوع',t.label],['الدور',u.floor?(FLOOR[u.floor]||u.floor):''],['المساحة',`${u.area} م²`],['مساحة خارجية',u.out?`${u.out} م²`:''],['التشطيب',info.finishing],['الاستلام',info.delivery]].filter(r=>r[1]);
+  return `<div class="pdf">
+  <div class="pg">${top}
+    <div class="heroimg"><img src="${hero}" alt=""><div><b>${esc(x.name)}</b><span>${esc(info.project_type||'')}${info.city?' · '+esc(info.city):''}</span></div></div>
+    <div class="body">
+      <div class="row2">
+        <div><h4>بيانات الوحدة</h4><div class="code">${esc(u.code)}</div>
+          <dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+        <div><h4>السعر</h4>
+          <dl><dt>سعر الوحدة</dt><dd class="num">${fmt(u.net)} ج</dd>
+          ${u.parking?`<dt>الجراج</dt><dd class="num">${fmt(u.parking)} ج</dd>`:''}
+          ${u.m2?`<dt>سعر المتر</dt><dd class="num">${fmt(u.m2)} ج</dd>`:''}
+          ${u.maint?`<dt>وديعة الصيانة (${mpct(u)})</dt><dd class="num">${fmt(u.maint)} ج</dd>`:''}</dl>
+          <div class="tot"><span>الإجمالي${u.parking?' شامل الجراج':''}</span><b class="num">${fmt(u.total)} ج</b></div></div>
+      </div>
+      <div><h4>${pl&&pl.src.startsWith('cfp')?'رسمة الدور':'رسمة الوحدة'}</h4>
+        <div class="planbox">${pl?`<img src="img/${pl.src}.jpg" alt="">`:'<span style="color:#5a6577">الرسمة مع إدارة المبيعات</span>'}</div>
+        ${pl?`<div class="cap">${esc(pl.cap)}</div>`:''}</div>
+    </div>${foot(1)}
+  </div>
+  <div class="pg">${top}
+    <div class="body">
+      <div><h4>أنظمة السداد</h4>
+      ${P.length?`<table><thead><tr><th>النظام</th><th>المدة</th><th>المقدم</th>${P.some(p=>p.sp)?'<th>دفعة تانية</th>':''}<th>القسط الشهري</th><th>القسط الربع سنوي</th></tr></thead><tbody>${
+        P.map(p=>`<tr><td>${esc(p.label)}</td><td>${p.yrs} سنين</td><td class="num">${fmt(p.d)}</td>${P.some(q=>q.sp)?`<td class="num">${p.sp?fmt(p.e)+` <small>(بعد ${p.after} شهور)</small>`:'-'}</td>`:''}<td><b class="num">${fmt(p.m)}</b></td><td class="num">${fmt(p.q)}</td></tr>`).join('')
+      }</tbody></table><p class="cap">كل المبالغ بالجنيه المصري، والأقساط محسوبة على الإجمالي${u.parking?' شامل الجراج':''} بأقساط متساوية.</p>`:'<p>أنظمة السداد للمشروع ده مع إدارة المبيعات.</p>'}</div>
+      ${u.maint?`<div><h4>وديعة الصيانة</h4><p><span class="num">${fmt(u.maint)}</span> جنيه (${mpct(u)} من سعر الوحدة)، وبتتدفع حسب شروط التعاقد.</p></div>`:''}
+      <div><h4>عن المشروع</h4><div class="facts2">${[['المدينة',[info.city,info.district].filter(Boolean).join(' · ')],['الموقع',info.location_description],['مساحة الأرض',info.land_area_feddan?info.land_area_feddan+' فدان':(info.land_area_m2?info.land_area_m2+' م²':'')],['الاستلام',info.delivery],['التشطيب',info.finishing],['الجراج',info.parking_type]].filter(r=>r[1]).map(([k,v])=>`<div><span>${k}</span><b>${esc(String(v).slice(0,90))}</b></div>`).join('')}</div></div>
+      <div class="terms">
+        <b>شروط العرض</b>
+        <span>• العرض ساري 3 أيام من تاريخه (حتى <span class="num">${dmy(until)}</span>).</span>
+        <span>• الأسعار حسب قائمة الأسعار بتاريخ <span class="num">${D.built}</span> وقابلة للتغيير بدون إشعار.</span>
+        <span>• الوحدة حسب المتاح وقت الحجز، والتعاقد النهائي حسب شروط الشركة.</span>
+      </div>
+    </div>${foot(2)}
+  </div></div>`;
+}
+async function makePdf(){
+  const btn=document.getElementById('pdfOffer'), msg=document.getElementById('copyMsg'), {u}=current();
+  if(!window.htmlToImage||!window.jspdf){ msg.textContent='لحظة، أداة الـ PDF لسه بتحمل…'; return; }
+  btn.disabled=true; const old=btn.innerHTML; btn.innerHTML='بيتجهز…';
+  const host=document.getElementById('pdfHost'); host.innerHTML=offerHtml();
+  try{
+    await document.fonts.ready;
+    await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+    const name=`Al-Ashraaf-Offer-${u.code}.pdf`;
+    const doc=new window.jspdf.jsPDF({unit:'px',format:[794,1122],orientation:'portrait',hotfixes:['px_scaling'],compress:true});
+    const pages=[...host.querySelectorAll('.pg')];
+    for(let i=0;i<pages.length;i++){
+      /* the browser draws the page itself (SVG foreignObject), so Arabic shaping and spacing stay exact */
+      const img=await htmlToImage.toJpeg(pages[i],{quality:.9,pixelRatio:2,width:794,height:1122,backgroundColor:'#ffffff',cacheBust:false});
+      if(i) doc.addPage([794,1122],'portrait');
+      doc.addImage(img,'JPEG',0,0,794,1122);
+    }
+    const blob=doc.output('blob');
+    const file=new File([blob],name,{type:'application/pdf'});
+    if(navigator.canShare && navigator.canShare({files:[file]}) && matchMedia('(pointer:coarse)').matches){
+      try{ await navigator.share({files:[file],title:name}); msg.textContent='جاهز ✓'; }catch(e){ if(e.name!=='AbortError') saveBlob(blob,name); }
+    } else { saveBlob(blob,name); msg.textContent='اتحمل ✓'; }
+  }catch(e){ console.error(e); msg.textContent='حصلت مشكلة في عمل الـ PDF، جرّب تاني'; }
+  host.innerHTML=''; btn.disabled=false; btn.innerHTML=old; setTimeout(()=>{msg.textContent='';},4000);
+}
+function saveBlob(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
+
+/* ---------- Project PDF: images + project info only, no prices (same in both editions) ---------- */
+function projectPdfHtml(k){
+  const res = !!byKey[k], p = byKey[k] || COMM_BY[k] || {project:k};
+  const m = res ? D.media[p.project] : null;
+  const name = p.project_name_ar || (COMM.find(x=>x.key===k)||{}).name || k;
+  const hero = res ? `img/${m.hero}.jpg` : `img/${commHero(k)}`;
+  const gal = (res ? m.gallery.filter(x=>x!==m.hero).map(x=>`img/${x}.jpg`) : ((D.comm_gallery||{})[k]||[]).map(x=>`img/${x}.jpg`)).slice(0,4);
+  const mp = res && m.masterplans.length ? `img/${m.masterplans[0][0]}.jpg` : '';
+  const loc = res && m.location ? `img/${m.location}.jpg` : '';
+  const usps = [p.usp_1,p.usp_2,p.usp_3,p.usp_4].filter(Boolean);
+  const amen = split(p.amenities).slice(0,24), smart = split(p.security_smart).slice(0,12);
+  const area = p.land_area_feddan ? `${p.land_area_feddan} فدان` : (p.land_area_m2 ? `${p.land_area_m2} م²` : '');
+  const rows = [['المدينة',[p.city,p.district].filter(Boolean).join(' · ')],['نوع المشروع',p.project_type],['مساحة الأرض',area],
+    ['نسبة البناء',p.built_up_pct?(p.green_open_pct?`${p.built_up_pct} مباني · ${p.green_open_pct} مساحات خضراء`:`${p.built_up_pct} مباني من مساحة الأرض`):''],['عدد المباني',p.buildings_count],['الأدوار',p.floors],
+    [res?'أنواع الوحدات':'الأنشطة',p.unit_types],['التشطيب',p.finishing],['الجراج',p.parking_type],['الاستلام',p.delivery],
+    ['حالة التنفيذ',p.construction_status],['الاستشاري',p.consultant],['الشركاء',p.partners]].filter(r=>r[1]&&String(r[1]).trim());
+  const top = `<div class="top"><img src="img/ashraaf-logo-header.png" alt=""><div class="t"><b>${esc(name)}</b><span>بروفايل المشروع · <span class="num">${dmy(new Date())}</span></span></div></div>`;
+  const pages = [];
+  pages.push(`${top}<div class="cover"><img src="${hero}" alt=""><div><b>${esc(name)}</b><span>${esc([p.project_type,[p.city,p.district].filter(Boolean).join(' · ')].filter(Boolean).join(' · '))}</span></div></div>
+    <div class="body">${usps.length?`<div><h4>ليه ${esc(name)}</h4><ul class="usps">${usps.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div>`:''}
+    <div><h4>بيانات المشروع</h4><div class="facts2">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div></div></div>`);
+  const locTxt = [['الموقع',p.location_description],['الطرق والمحاور',p.main_roads],['قريب من',p.nearby_landmarks],['المسافات',p.travel_times]].filter(r=>r[1]);
+  pages.push(`${top}<div class="body">
+    ${locTxt.length?`<div><h4>الموقع</h4>${locTxt.map(([a,b])=>`<p class="tx"><b>${a}:</b> ${esc(b)}</p>`).join('')}</div>`:''}
+    ${amen.length?`<div><h4>الخدمات</h4><div class="pchips">${amen.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>`:''}
+    ${smart.length?`<div><h4>الأمن والأنظمة الذكية</h4><div class="pchips">${smart.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>`:''}
+    ${gal.length?`<div><h4>صور المشروع</h4><div class="gal">${gal.map(s=>`<img src="${s}" alt="">`).join('')}</div></div>`:''}</div>`);
+  if(mp) pages.push(`${top}<div class="body"><div><h4>الماستر بلان</h4><div class="bigimg"><img src="${mp}" alt=""></div></div></div>`);
+  if(loc) pages.push(`${top}<div class="body"><div><h4>الموقع على الخريطة</h4><div class="bigimg"><img src="${loc}" alt=""></div></div></div>`);
+  const foot = n => `<div class="foot"><span><b>الأشراف للتطوير العقاري</b> · Al Ashraaf Developments</span><span>الأسعار وأنظمة السداد مع إدارة المبيعات · <span class="num">${n}/${pages.length}</span></span></div>`;
+  return {name, html:`<div class="pdf">${pages.map((pg,i)=>`<div class="pg">${pg}${foot(i+1)}</div>`).join('')}</div>`};
+}
+async function pagesToPdf(host, name, msg){
+  await document.fonts.ready;
+  await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+  const doc=new window.jspdf.jsPDF({unit:'px',format:[794,1122],orientation:'portrait',hotfixes:['px_scaling'],compress:true});
+  const pages=[...host.querySelectorAll('.pg')];
+  for(let i=0;i<pages.length;i++){
+    const img=await htmlToImage.toJpeg(pages[i],{quality:.85,pixelRatio:2,width:794,height:1122,backgroundColor:'#ffffff',cacheBust:false});
+    if(i) doc.addPage([794,1122],'portrait');
+    doc.addImage(img,'JPEG',0,0,794,1122);
+  }
+  const blob=doc.output('blob'), file=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare && navigator.canShare({files:[file]}) && matchMedia('(pointer:coarse)').matches){
+    try{ await navigator.share({files:[file],title:name}); msg.textContent='جاهز ✓'; }catch(e){ if(e.name!=='AbortError') saveBlob(blob,name); }
+  } else { saveBlob(blob,name); msg.textContent='اتحمل ✓'; }
+}
+document.addEventListener('click', async e=>{
+  const btn=e.target.closest('[data-ppdf]'); if(!btn) return;
+  const msg=btn.parentElement.querySelector('[data-fsmsg]');
+  if(!window.htmlToImage||!window.jspdf){ msg.textContent='لحظة، أداة الـ PDF لسه بتحمل…'; return; }
+  btn.disabled=true; const old=btn.innerHTML; btn.innerHTML='بيتجهز…';
+  const host=document.getElementById('pdfHost'), {name,html}=projectPdfHtml(btn.dataset.ppdf); host.innerHTML=html;
+  try{ await pagesToPdf(host, `Al-Ashraaf-${btn.dataset.ppdf.replace(/[^\w-]+/g,'-')}.pdf`, msg); }
+  catch(err){ console.error(err); msg.textContent='حصلت مشكلة في عمل الـ PDF، جرّب تاني'; }
+  host.innerHTML=''; btn.disabled=false; btn.innerHTML=old; setTimeout(()=>{msg.textContent='';},4000);
+});
+
+/* jump from a project to the calculator with that project selected */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-calc]'); if(!a) return; const i=CALC.findIndex(x=>x.key===a.dataset.calc); if(i>=0){cProj.value=String(i); onProj(); if(a.dataset.type!==undefined){cType.value=a.dataset.type; onType();}}});
+
+/* hero slideshow */
+(function(){const imgs=[...document.querySelectorAll('.hero .slides img')]; if(RM) return; let i=0; setInterval(()=>{imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on');},6000);})();
+document.getElementById('fsBtn').addEventListener('click',async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){}});
+
+/* Factsheet copy */
+function factsheetText(k){
+  const p=byKey[k]||COMM_BY[k], L=[], add=(l,v)=>{ if(v&&String(v).trim()) L.push(l+': '+String(v).trim()); };
+  L.push('مشروع · '+p.project_name_ar+' ('+p.project+')');
+  L.push([p.project_type,[p.city,p.district].filter(Boolean).join(' · ')].filter(Boolean).join(' · '));
+  L.push('');
+  add('الموقع',p.location_description); add('الطرق والمحاور',p.main_roads); add('قريب من',p.nearby_landmarks);
+  L.push('');
+  add('مساحة الأرض', p.land_area_feddan?p.land_area_feddan+' فدان':(p.land_area_m2?p.land_area_m2+' م²':'')); add('المساحات',p.spaces);
+  if(p.built_up_pct) add('نسبة البناء', p.green_open_pct ? p.built_up_pct+' مباني · '+p.green_open_pct+' مساحات خضراء ومفتوحة' : p.built_up_pct+' مباني من مساحة الأرض');
+  add('عدد المباني',p.buildings_count); add('الأدوار',p.floors); add('الغرف',p.bedrooms_available); add('الدوبلكس',p.duplex_available);
+  add('الجراج',p.parking_type); add('التشطيب',p.finishing); add('الاستلام',p.delivery); add('حالة التنفيذ',p.construction_status);
+  add('الاستشاري',p.consultant); add('الشركاء',p.partners); add('الكلوب هاوس',p.clubhouse); add('حمامات السباحة',p.pools);
+  const am=split(p.amenities), sm=split(p.security_smart);
+  if(am.length||sm.length) L.push('');
+  if(am.length) L.push('الخدمات: '+am.join('، '));
+  if(sm.length) L.push('الأمن والأنظمة الذكية: '+sm.join('، '));
+  const links=[]; const lk=s=>(s||'').match(/https?:\/\/\S+/g)||[];
+  lk(p.brochure_link).forEach(l=>links.push('البروشور: '+l));
+  const mp=lk(p.masterplan_link); mp.forEach((l,i)=>links.push('الماستر بلان'+(mp.length>1?' '+(i+1):'')+': '+l));
+  lk(p.media_link).forEach(l=>links.push('الصور والفيديوهات: '+l));
+  lk(p.google_maps_link).forEach(l=>links.push('الموقع على الخريطة: '+l));
+  if(links.length){ L.push(''); links.forEach(x=>L.push(x)); }
+  if(p.soon) L.push('', 'المشروع قريبًا ولسه متطرحش. الوحدات والأسعار وأنظمة السداد بتتعلن وقت الطرح.');
+  if(p.soon&&p.eoi) L.push(p.eoi);
+  L.push(''); L.push('المعلومات بتاريخ '+D.built+' والتفاصيل النهائية من إدارة المبيعات.');
+  return L.join('\n');
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-fs]'); if(b) copyText(factsheetText(b.dataset.fs), b.parentElement.querySelector('[data-fsmsg]')); });
+
+/* motion: hero drift, scroll reveal with stagger, number count-up. No libraries; skipped entirely under reduced-motion. */
+(function(){
+  if(RM||!('IntersectionObserver' in window)) return;
+  const hero=document.querySelector('.hero'); if(hero) requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('go')));
+  document.documentElement.classList.add('mo');
+  const SEL=['.head','.stat','.trow','.person','.grp','.aic','.cr','.tile','.ut','.h3row','h3.sub','.facts','.mp>div','.chips','.usp li','.twocol>.card','.actions','.plan','.total'];
+  const QS=SEL.map(s=>'main '+s).join(',');
+  const NUM='.stat,.trow';
+  function count(n){
+    const tn=[...n.childNodes].find(x=>x.nodeType===3&&/\d/.test(x.nodeValue)); if(!tn) return;
+    const orig=tn.nodeValue, m=orig.match(/\d[\d,]*/), to=+m[0].replace(/,/g,''), comma=m[0].includes(','), t0=performance.now();
+    (function f(t){ const p=Math.min(1,(t-t0)/1100), v=Math.round(to*(1-Math.pow(1-p,3))); tn.nodeValue=orig.replace(m[0],comma?v.toLocaleString('en-US'):String(v)); if(p<1) requestAnimationFrame(f); })(t0);
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!(e.isIntersecting||e.boundingClientRect.top<0)) return;
+    const el=e.target; io.unobserve(el);
+    if(el.matches(NUM)){ const n=el.querySelector('b,.cnt'); if(n) count(n); }
+    if(el.classList.contains('rv')){ el.classList.add('in'); setTimeout(()=>el.classList.remove('rv','in'),1500); }
+  }),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  let first=true;
+  function scan(){
+    document.querySelectorAll(QS).forEach(el=>{
+      if(el.dataset.rv||el.closest('#pdfHost,.picker,.gallery')) return; el.dataset.rv=1;
+      /* on first load, anything already on screen is left alone (no flash); counters still run */
+      const seen=first&&el.offsetParent!==null&&el.getBoundingClientRect().top<innerHeight*.9;
+      if(!seen){
+        const sib=[...el.parentNode.children].filter(x=>x.matches(SEL.join(',')));
+        el.style.setProperty('--d',Math.min(sib.indexOf(el),5)*.07+'s'); el.classList.add('rv');
+      }
+      if(!seen||el.matches(NUM)) io.observe(el);
+    });
+    first=false;
+  }
+  scan();
+  let q=0; const mo=new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(()=>{q=0;scan();}); });
+  ['projBox','commBox','cOffer'].forEach(id=>{ const n=document.getElementById(id); if(n) mo.observe(n,{childList:true}); });
+})();
+
+/* tabs: in-memory routing (also works inside an iframe) */
+const TABS=['home','projects','commercial','plans'];
+function show(){
+  const h=window.__tab||(location.hash||'').slice(1); const k=TABS.includes(h)?h:'home';
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on', s.dataset.sec===k));
+  document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-current', t.dataset.tab===k));
+}
+window.addEventListener('hashchange',()=>{window.__tab=null; show(); window.scrollTo(0,0);});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; const h=a.getAttribute('href').slice(1); if(!TABS.includes(h)) return; e.preventDefault(); window.__tab=h; try{history.replaceState(null,'','#'+h);}catch(_){} show(); if(!a.dataset.calc) window.scrollTo(0,0); else document.querySelector('[data-sec="plans"]').scrollIntoView(); },true);
+show();
+if('serviceWorker' in navigator && location.protocol==='https:' && !window.__GAS) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<div class="gate" id="gate" hidden><form id="gateForm" autocomplete="off">
+  <img src="img/ashraaf-logo-header.png" alt="الأشراف">
+  <h2 style="font-size:22px">نسخة البروكرز</h2>
+  <p>اكتب كلمة السر عشان تدخل</p>
+  <input id="gatePass" type="password" maxlength="12" inputmode="text" autocomplete="off" aria-label="كلمة السر" required>
+  <button class="btn" type="submit">دخول</button>
+  <div class="err" id="gateErr" role="alert"></div>
+</form></div>
+<script>
+/* tiny SHA-256 (works without a secure context) */
+function sha256(s){var ascii=unescape(encodeURIComponent(s));function rr(v,a){return (v>>>a)|(v<<(32-a))}var P=Math.pow,M=P(2,32),i,j,res='',words=[],bl=ascii.length*8,hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,comp={};
+for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;hash[pc]=(P(c,.5)*M)|0;k[pc++]=(P(c,1/3)*M)|0;}}
+ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8;}
+words[words.length]=((bl/M)|0);words[words.length]=bl;
+for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;}for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;}
+for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16);}return res;}
+(function(){const L=window.DATA&&DATA.lock; if(!L) return; let ok=''; try{ok=localStorage.getItem('ashraaf_gate')||'';}catch(e){}
+  if(ok===L) return; const g=document.getElementById('gate'); g.hidden=false; document.documentElement.style.overflow='hidden';
+  document.getElementById('gateForm').addEventListener('submit',e=>{e.preventDefault(); const v=document.getElementById('gatePass').value.trim();
+    if(sha256('alashraaf|'+v)===L){ try{localStorage.setItem('ashraaf_gate',L);}catch(_){} g.hidden=true; document.documentElement.style.overflow=''; }
+    else document.getElementById('gateErr').textContent='كلمة السر غلط'; });})();
+</script>
+<script src="edit.js"></script></body>
+</html>

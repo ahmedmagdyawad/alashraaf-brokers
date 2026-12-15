@@ -2,7 +2,8 @@
   var C = window.EDIT_CFG || {};
   if (!C.endpoint) return;
   var on = false, busy = false;
-  var key = ''; try { key = localStorage.getItem('ashraaf_edit_key') || ''; } catch (e) {}
+  var ED = /brokers/.test(location.pathname) ? 'brokers' : 'sales';
+  var key = ''; try { key = localStorage.getItem('ashraaf_pw_' + ED) || localStorage.getItem('ashraaf_edit_key') || ''; } catch (e) {}
   var st = document.createElement('style');
   st.textContent = '#ed-bar{position:fixed;bottom:12px;left:12px;z-index:2147483647;background:#0b1433;color:#fff;border-radius:12px;padding:8px 10px;font:14px Tahoma,sans-serif;display:flex;gap:8px;align-items:center;box-shadow:0 4px 20px #0006;direction:rtl}#ed-bar button{border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}#ed-bar .on{background:#4fc1c6;color:#0b1433}.ed-hl{outline:2px dashed #4fc1c6!important;outline-offset:2px;cursor:pointer!important}#ed-box{position:fixed;left:0;right:0;top:0;bottom:0;background:#0008;z-index:2147483647;display:flex;align-items:center;justify-content:center;direction:rtl}#ed-box>div{background:#fff;color:#111;border-radius:12px;padding:16px;width:min(560px,92vw);font:14px Tahoma,sans-serif}#ed-box textarea{width:100%;min-height:120px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #ccc;border-radius:8px}#ed-box button{border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;margin-inline-end:8px}';
   document.head.appendChild(st);
@@ -10,7 +11,8 @@
   var bTog = document.createElement('button'); bTog.textContent = 'التعديل: واقف';
   var bKey = document.createElement('button'); bKey.textContent = 'المفتاح';
   var msg = document.createElement('span'); msg.style.fontSize = '12px'; msg.textContent = 'شغّل التعديل وبعدها دوس على أي نص أو صورة';
-  bar.appendChild(bTog); bar.appendChild(bKey); bar.appendChild(msg); document.body.appendChild(bar);
+  var bHero = document.createElement('button'); bHero.textContent = 'صور الهيرو';
+  bar.appendChild(bTog); bar.appendChild(bHero); bar.appendChild(bKey); bar.appendChild(msg); document.body.appendChild(bar);
   function say(t) { msg.textContent = t; }
   function askKey(force) {
     if (key && !force) return true;
@@ -25,7 +27,7 @@
     say(on ? 'دوس على أي نص أو صورة' : 'الموقع شغال عادي');
   };
   function post(o) {
-    o.key = key;
+    o.key = key; o.edition = ED;
     return fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j.ok) { if (j.error === 'key') { key = ''; try { localStorage.removeItem('ashraaf_edit_key'); } catch (e) {} } throw new Error(j.error || 'فشل'); } return j; });
@@ -118,6 +120,7 @@
     var node = textAt(e.clientX, e.clientY);
     if (node) { editText(node); return; }
     var t = e.target;
+    if (t.tagName !== 'IMG') { var els = document.elementsFromPoint(e.clientX, e.clientY), pick = null; for (var q = 0; q < els.length; q++) { if (els[q].tagName === 'IMG' && imgName(els[q].currentSrc || els[q].src)) { if (!pick || els[q].classList.contains('on')) pick = els[q]; } } if (pick) t = pick; }
     if (t.tagName === 'IMG') {
       var n = imgName(t.currentSrc || t.src);
       if (!n) { say('الصورة دي مش من فولدر الصور'); return; }
@@ -127,4 +130,23 @@
     if (b) { editImage(imgName(b.url), function (d) { b.el.style.backgroundImage = 'url(' + d + ')'; }); return; }
     say('مفيش نص أو صورة هنا');
   }, true);
+  bHero.onclick = function () {
+    if (!askKey(false)) return;
+    var imgs = Array.prototype.filter.call(document.querySelectorAll('.hero .slides img'), function (i) { return imgName(i.currentSrc || i.src); });
+    if (!imgs.length) imgs = Array.prototype.filter.call(document.querySelectorAll('.hero img:not(.wm)'), function (i) { return imgName(i.currentSrc || i.src); });
+    if (!imgs.length) { say('مفيش صور هيرو في الصفحة دي'); return; }
+    close();
+    var box = document.createElement('div'); box.id = 'ed-box';
+    var card = document.createElement('div');
+    var h = document.createElement('div'); h.textContent = 'دوس على الصورة اللي عايز تبدلها (صور الواجهة الرئيسية)'; h.style.marginBottom = '10px'; card.appendChild(h);
+    var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
+    imgs.forEach(function (im) {
+      var th = document.createElement('img'); th.src = im.currentSrc || im.src; th.style.cssText = 'width:150px;height:90px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #4fc1c6';
+      th.onclick = function () { var n = imgName(im.currentSrc || im.src); close(); editImage(n, function (dd) { im.src = dd; im.removeAttribute('srcset'); }); };
+      row.appendChild(th);
+    });
+    card.appendChild(row);
+    var c = document.createElement('button'); c.textContent = 'إغلاق'; c.style.marginTop = '10px'; c.onclick = close; card.appendChild(c);
+    box.appendChild(card); document.body.appendChild(box);
+  };
 })();
